@@ -1,0 +1,173 @@
+{
+  "topic": "Разработка системы искусственного интеллекта для автоматизации подготовки выпускных квалификационных работ",
+  "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+  "status": "completed",
+  "costUsd": 0.197442,
+  "qualityScore": null,
+  "docxSizeBytes": 36610,
+  "pageCount": 65,
+  "sourcesTotal": 140,
+  "sourcesVerified": 132,
+  "claimsCount": 746,
+  "evidenceCount": 136,
+  "conceptsCount": 4,
+  "entitiesCount": 470,
+  "referencesCount": 132,
+  "totalWords": 4220,
+  "sectionsWritten": 9,
+  "chaptersMerged": 3,
+  "tokensIn": 8954,
+  "tokensOut": 11372,
+  "modelsUsed": [
+    "google/gemini-2.5-flash",
+    "deepseek/deepseek-chat"
+  ],
+  "docxUrl": "https://plagiat.neeklo.ru/api/files/generation-v2%2F4096ec20-f438-4cf2-bcf8-8aabd45040ee%2F%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86.docx",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "qualityReportJson": {
+    "id": "learn-4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "model": {
+      "modelsUsed": [
+        "google/gemini-2.5-flash",
+        "deepseek/deepseek-chat"
+      ],
+      "writerModel": "deepseek/deepseek-chat",
+      "primaryModel": "deepseek/deepseek-chat"
+    },
+    "topic": "Разработка системы искусственного интеллекта для автоматизации подготовки выпускных квалификационных работ",
+    "prompt": {
+      "tag": "writer-mvp@3C",
+      "version": "writer-mvp@3C"
+    },
+    "costUsd": 0.1974,
+    "latencyMs": 357291,
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "recordedAt": "2026-07-02T19:39:13.078Z",
+    "claimsCount": 746,
+    "qualityScore": null,
+    "sourcesCount": 140,
+    "userFeedback": null,
+    "evidenceCount": 136,
+    "compositeScore": 69.3,
+    "inKnowledgeBase": false,
+    "antiplagiatScore": null
+  },
+  "stages": [
+    {
+      "id": "research",
+      "label": "Research",
+      "status": "completed",
+      "elapsedMs": 1,
+      "costUsd": 0
+    },
+    {
+      "id": "discovery",
+      "label": "Discovery",
+      "status": "completed",
+      "elapsedMs": 0,
+      "costUsd": 0
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "status": "completed",
+      "elapsedMs": 0,
+      "costUsd": 0
+    },
+    {
+      "id": "knowledge",
+      "label": "Knowledge",
+      "status": "completed",
+      "elapsedMs": 0,
+      "costUsd": 0
+    },
+    {
+      "id": "evidence_packs",
+      "label": "Evidence Packs",
+      "status": "completed",
+      "elapsedMs": 0,
+      "costUsd": 0
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "status": "completed",
+      "elapsedMs": 192,
+      "costUsd": 0
+    },
+    {
+      "id": "writing_packages",
+      "label": "Writing Packages",
+      "status": "completed",
+      "elapsedMs": 4861,
+      "costUsd": 0
+    },
+    {
+      "id": "generation_intelligence",
+      "label": "Generation Intelligence",
+      "status": "completed",
+      "elapsedMs": 9385,
+      "costUsd": 0
+    },
+    {
+      "id": "execution",
+      "label": "Execution",
+      "status": "completed",
+      "elapsedMs": 5522,
+      "costUsd": 0
+    },
+    {
+      "id": "writer",
+      "label": "Writer",
+      "status": "completed",
+      "elapsedMs": 297609,
+      "costUsd": 0.197442
+    },
+    {
+      "id": "section_merge",
+      "label": "Section Merge",
+      "status": "completed",
+      "elapsedMs": 6711,
+      "costUsd": 0
+    },
+    {
+      "id": "chapter_merge",
+      "label": "Chapter Merge",
+      "status": "completed",
+      "elapsedMs": 7157,
+      "costUsd": 0
+    },
+    {
+      "id": "references",
+      "label": "References",
+      "status": "completed",
+      "elapsedMs": 6178,
+      "costUsd": 0
+    },
+    {
+      "id": "toc",
+      "label": "TOC",
+      "status": "completed",
+      "elapsedMs": 6752,
+      "costUsd": 0
+    },
+    {
+      "id": "docx_export",
+      "label": "DOCX Export",
+      "status": "completed",
+      "elapsedMs": 7250,
+      "costUsd": 0
+    },
+    {
+      "id": "document_validation",
+      "label": "Document Validation",
+      "status": "completed",
+      "elapsedMs": 5673,
+      "costUsd": 0
+    }
+  ]
+}

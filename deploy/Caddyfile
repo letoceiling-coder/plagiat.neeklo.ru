@@ -1,0 +1,14 @@
+# Caddy: автоматический HTTPS (Let's Encrypt) + reverse proxy на фронтенд.
+# Домен и email берутся из переменных окружения (см. .env).
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# flush_interval -1 отключает буферизацию — нужно для SSE-прогресса.
+	reverse_proxy frontend:80 {
+		flush_interval -1
+	}
+}

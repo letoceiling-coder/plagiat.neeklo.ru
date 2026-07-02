@@ -1,0 +1,118 @@
+# Полный стек для деплоя на VPS: Postgres + Redis + API + Worker + Frontend.
+# Запуск:  docker compose -f docker-compose.prod.yml up -d --build
+# Переменные берутся из файла .env в корне (см. .env.example).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-antiplagiat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-antiplagiat}
+      POSTGRES_DB: ${POSTGRES_DB:-antiplagiat}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-antiplagiat}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-antiplagiat}:${POSTGRES_PASSWORD:-antiplagiat}@postgres:5432/${POSTGRES_DB:-antiplagiat}?schema=public
+      REDIS_URL: redis://redis:6379
+      PORT: 4000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:4000}
+      JWT_SECRET: ${JWT_SECRET:-change-me-super-secret-jwt-key}
+      CRYPTO_KEY: ${CRYPTO_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-deepseek/deepseek-chat}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      ANTIPLAGIAT_PROVIDER: ${ANTIPLAGIAT_PROVIDER:-mock}
+      STORAGE_DIR: /app/storage
+      DISABLE_INLINE_WORKER: "1"
+    volumes:
+      - storage:/app/storage
+    # Применяем миграции, сидируем и запускаем API
+    command: >
+      sh -c "npx prisma migrate deploy &&
+             node dist/seed.js &&
+             node dist/index.js"
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-antiplagiat}:${POSTGRES_PASSWORD:-antiplagiat}@postgres:5432/${POSTGRES_DB:-antiplagiat}?schema=public
+      REDIS_URL: redis://redis:6379
+      CRYPTO_KEY: ${CRYPTO_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-deepseek/deepseek-chat}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      ANTIPLAGIAT_PROVIDER: ${ANTIPLAGIAT_PROVIDER:-mock}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      STORAGE_DIR: /app/storage
+    volumes:
+      - storage:/app/storage
+    command: ["node", "dist/worker.js"]
+
+  # Telegram-бот: запускается только если задан TELEGRAM_BOT_TOKEN.
+  # Включить: docker compose -f docker-compose.prod.yml --profile bot up -d
+  bot:
+    build: ./backend
+    restart: unless-stopped
+    profiles: ["bot"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-antiplagiat}:${POSTGRES_PASSWORD:-antiplagiat}@postgres:5432/${POSTGRES_DB:-antiplagiat}?schema=public
+      REDIS_URL: redis://redis:6379
+      CRYPTO_KEY: ${CRYPTO_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      STORAGE_DIR: /app/storage
+    volumes:
+      - storage:/app/storage
+    command: ["node", "dist/bot.js"]
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  redisdata:
+  storage:

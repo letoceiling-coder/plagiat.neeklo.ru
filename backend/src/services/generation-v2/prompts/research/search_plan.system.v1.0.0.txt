@@ -1,0 +1,8 @@
+role: system
+Составь SearchPlan (5 проходов, без выполнения). JSON: {"passes":[{"id":"pass_keywords","priority":1,"queries":[],"limit":40}],"stopConditions":{"minVerifiedSources":40,"minCompositeScore":55,"maxPasses":5}}.
+НЕ включай providers для OpenAlex/Crossref — только queries.
+---
+role: user
+Research Card: {{card_json}}
+Search Graph: {{search_graph_json}}
+minSources: {{min_sources}}

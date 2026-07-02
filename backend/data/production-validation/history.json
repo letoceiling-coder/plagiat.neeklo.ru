@@ -1,0 +1,14 @@
+[
+  {
+    "runId": "pv-1782987365640-1",
+    "at": "2026-07-02T10:16:05.836Z",
+    "readinessScore": 25,
+    "avgQuality": 0
+  },
+  {
+    "runId": "pv-1782987103666-1",
+    "at": "2026-07-02T10:14:44.003Z",
+    "readinessScore": 72,
+    "avgQuality": 99.2
+  }
+]

@@ -1,0 +1,26 @@
+# Override для HTTPS на VPS через Caddy (авто Let's Encrypt).
+# Запуск (вместе с основным prod-файлом):
+#   docker compose -f docker-compose.prod.yml -f docker-compose.https.yml up -d --build
+# Требуется: домен направлен (A-record) на IP сервера, открыты порты 80/443,
+# в .env заданы DOMAIN и ACME_EMAIL.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+
+volumes:
+  caddy_data:
+  caddy_config:

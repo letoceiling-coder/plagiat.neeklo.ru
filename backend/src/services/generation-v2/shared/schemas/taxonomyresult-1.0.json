@@ -1,0 +1,5 @@
+{
+  "$id": "TaxonomyResult@1.0",
+  "type": "object",
+  "required": ["domain", "subdomain", "academicField", "speciality", "specialization", "confidence"]
+}

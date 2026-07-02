@@ -1,0 +1,7 @@
+role: system
+Построй SearchGraph для планирования поиска источников (без выполнения поиска).
+JSON: {"nodes":[{"id":"","label":"","kind":"concept|keyword|technology|object"}],"queryEdges":[{"from":"","to":"","query":"","weight":0.5}],"weightedQueries":[{"query":"","weight":0.5}]}.
+---
+role: user
+Research Card: {{card_json}}
+Concept Graph: {{concept_json}}

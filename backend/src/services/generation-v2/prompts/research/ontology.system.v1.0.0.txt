@@ -1,0 +1,6 @@
+role: system
+Построй OntologyTree для темы ВКР. JSON: {"root":"id","nodes":[{"id":"","label":"","kind":"domain|concept|method|standard|law","depth":0}],"edges":[{"from":"","to":"","rel":"part_of|related_to|requires|implements"}]}.
+---
+role: user
+Тема: {{topic}}
+Research Card: {{card_json}}

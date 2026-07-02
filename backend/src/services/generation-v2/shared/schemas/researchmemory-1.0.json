@@ -1,0 +1,5 @@
+{
+  "$id": "ResearchMemory@1.0",
+  "type": "object",
+  "required": ["taxonomy", "researchCard", "searchPlan", "frozenAt"]
+}

@@ -1,0 +1,8 @@
+# Prompt registry index — Phase 1A Research
+- id: research.taxonomy.system version: 1.0.0 file: research/taxonomy.system.v1.0.0.txt
+- id: research.card.system version: 1.0.0 file: research/card.system.v1.0.0.txt
+- id: research.card.validator version: 1.0.0 file: research/card.validator.v1.0.0.txt
+- id: research.ontology.system version: 1.0.0 file: research/ontology.system.v1.0.0.txt
+- id: research.concept.system version: 1.0.0 file: research/concept.system.v1.0.0.txt
+- id: research.search_graph.system version: 1.0.0 file: research/search_graph.system.v1.0.0.txt
+- id: research.search_plan.system version: 1.0.0 file: research/search_plan.system.v1.0.0.txt

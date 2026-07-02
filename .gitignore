@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+*.local
+storage/
+storage_test/
+.pgdata_test/
+_audit/
+*.log
+.DS_Store
+coverage/
+.vite/
+playwright-report/
+.cache/

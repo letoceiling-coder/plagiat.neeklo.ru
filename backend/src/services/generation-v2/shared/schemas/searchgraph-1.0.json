@@ -1,0 +1,5 @@
+{
+  "$id": "SearchGraph@1.0",
+  "type": "object",
+  "required": ["nodes", "queryEdges", "weightedQueries"]
+}

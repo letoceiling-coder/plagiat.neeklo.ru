@@ -1,0 +1,127 @@
+# Самодостаточный prod-стек для VPS, где порты 80/443 уже заняты системным nginx.
+# Наружу публикуется ТОЛЬКО фронтенд на 127.0.0.1:8097 — его проксирует host nginx.
+# Backend, Postgres, Redis доступны только внутри docker-сети (внутренняя логика скрыта).
+#
+# Запуск:
+#   docker compose -p plagiat -f deploy/docker-compose.server.yml --env-file .env up -d --build
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-plagiat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-plagiat}
+      POSTGRES_DB: ${POSTGRES_DB:-plagiat}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-plagiat}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-plagiat}:${POSTGRES_PASSWORD:-plagiat}@postgres:5432/${POSTGRES_DB:-plagiat}?schema=public
+      REDIS_URL: redis://redis:6379
+      PORT: 4000
+      CORS_ORIGIN: ${CORS_ORIGIN}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      CRYPTO_KEY: ${CRYPTO_KEY}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_NAME: ${ADMIN_NAME:-Администратор}
+      AUTH_DISABLED: ${AUTH_DISABLED:-1}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-deepseek/deepseek-chat}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      AI_PROVIDER: ${AI_PROVIDER:-real}
+      GEN_MODEL_CLASSIFY: ${GEN_MODEL_CLASSIFY:-google/gemini-2.5-flash}
+      GEN_MODEL_PLAN: ${GEN_MODEL_PLAN:-deepseek/deepseek-chat}
+      GEN_MODEL_WRITE: ${GEN_MODEL_WRITE:-deepseek/deepseek-chat}
+      GEN_MODEL_AUDIT: ${GEN_MODEL_AUDIT:-deepseek/deepseek-chat}
+      NEEKLO_PARSER_URL: ${NEEKLO_PARSER_URL:-https://api.neeklo.ru/parser}
+      NEEKLO_PARSER_KEY: ${NEEKLO_PARSER_KEY:-}
+      GEN_MIN_SOURCES: ${GEN_MIN_SOURCES:-40}
+      GEN_SOURCE_YEAR_MIN: ${GEN_SOURCE_YEAR_MIN:-2023}
+      GEN_SOURCE_YEAR_MAX: ${GEN_SOURCE_YEAR_MAX:-2026}
+      GEN_WORKER_CONCURRENCY: ${GEN_WORKER_CONCURRENCY:-2}
+      GEN_START_RATE_LIMIT: ${GEN_START_RATE_LIMIT:-30}
+      STORAGE_DIR: /app/storage
+      DISABLE_INLINE_WORKER: "1"
+    volumes:
+      - storage:/app/storage
+    command: >
+      sh -c "npx prisma migrate deploy &&
+             node dist/seed.js &&
+             node dist/index.js"
+
+  worker:
+    build: ../backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-plagiat}:${POSTGRES_PASSWORD:-plagiat}@postgres:5432/${POSTGRES_DB:-plagiat}?schema=public
+      REDIS_URL: redis://redis:6379
+      CRYPTO_KEY: ${CRYPTO_KEY}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-deepseek/deepseek-chat}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      AI_PROVIDER: ${AI_PROVIDER:-real}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      GEN_MODEL_CLASSIFY: ${GEN_MODEL_CLASSIFY:-google/gemini-2.5-flash}
+      GEN_MODEL_PLAN: ${GEN_MODEL_PLAN:-deepseek/deepseek-chat}
+      GEN_MODEL_WRITE: ${GEN_MODEL_WRITE:-deepseek/deepseek-chat}
+      GEN_MODEL_AUDIT: ${GEN_MODEL_AUDIT:-deepseek/deepseek-chat}
+      NEEKLO_PARSER_URL: ${NEEKLO_PARSER_URL:-https://api.neeklo.ru/parser}
+      NEEKLO_PARSER_KEY: ${NEEKLO_PARSER_KEY:-}
+      GEN_MIN_SOURCES: ${GEN_MIN_SOURCES:-40}
+      GEN_SOURCE_YEAR_MIN: ${GEN_SOURCE_YEAR_MIN:-2023}
+      GEN_SOURCE_YEAR_MAX: ${GEN_SOURCE_YEAR_MAX:-2026}
+      GEN_WORKER_CONCURRENCY: ${GEN_WORKER_CONCURRENCY:-2}
+      GEN_START_RATE_LIMIT: ${GEN_START_RATE_LIMIT:-30}
+      STORAGE_DIR: /app/storage
+    volumes:
+      - storage:/app/storage
+    command: ["node", "dist/worker.js"]
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        VITE_AUTH_DISABLED: ${AUTH_DISABLED:-1}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    # Только локальный интерфейс — наружу проксирует системный nginx.
+    ports:
+      - "127.0.0.1:8097:80"
+
+volumes:
+  pgdata:
+  redisdata:
+  storage:

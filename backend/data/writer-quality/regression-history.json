@@ -1,0 +1,65 @@
+[
+  {
+    "runId": "wq-run-1782977948600-1",
+    "at": "2026-07-02T07:39:08.600Z",
+    "avgOverall": 90.7,
+    "casesPassed": 100,
+    "casesTotal": 100,
+    "deltaFromPrevious": null,
+    "writerVersion": "writer-mvp@3A"
+  },
+  {
+    "runId": "wq-run-1782979337812-1",
+    "at": "2026-07-02T08:02:17.812Z",
+    "avgOverall": 90.8,
+    "casesPassed": 1,
+    "casesTotal": 1,
+    "deltaFromPrevious": 0.1,
+    "writerVersion": "writer-mvp@3B"
+  },
+  {
+    "runId": "wq-run-1782979503831-1",
+    "at": "2026-07-02T08:05:03.831Z",
+    "avgOverall": 90.7,
+    "casesPassed": 100,
+    "casesTotal": 100,
+    "deltaFromPrevious": -0.1,
+    "writerVersion": "writer-mvp@3B"
+  },
+  {
+    "runId": "wq-run-1782982057332-1",
+    "at": "2026-07-02T08:47:37.332Z",
+    "avgOverall": 99.2,
+    "casesPassed": 100,
+    "casesTotal": 100,
+    "deltaFromPrevious": 8.5,
+    "writerVersion": "writer-mvp@3C"
+  },
+  {
+    "runId": "wq-run-1782987103967-1",
+    "at": "2026-07-02T10:11:43.967Z",
+    "avgOverall": 99.2,
+    "casesPassed": 10,
+    "casesTotal": 10,
+    "deltaFromPrevious": 0,
+    "writerVersion": "writer-mvp@3C"
+  },
+  {
+    "runId": "wq-run-1782987104150-2",
+    "at": "2026-07-02T10:11:44.150Z",
+    "avgOverall": 99.2,
+    "casesPassed": 50,
+    "casesTotal": 50,
+    "deltaFromPrevious": 0,
+    "writerVersion": "writer-mvp@3C"
+  },
+  {
+    "runId": "wq-run-1782987224052-3",
+    "at": "2026-07-02T10:13:44.052Z",
+    "avgOverall": 99.2,
+    "casesPassed": 100,
+    "casesTotal": 100,
+    "deltaFromPrevious": 0,
+    "writerVersion": "writer-mvp@3C"
+  }
+]

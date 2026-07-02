@@ -1,0 +1,5 @@
+{
+  "$id": "ConceptGraph@1.0",
+  "type": "object",
+  "required": ["nodes", "edges", "keyConceptIds"]
+}

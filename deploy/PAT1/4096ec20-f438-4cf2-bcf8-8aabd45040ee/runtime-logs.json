@@ -1,0 +1,26 @@
+{
+  "stub-openai": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 0,
+    "requests": 0
+  },
+  "stub-claude": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 0,
+    "requests": 0
+  },
+  "stub-gemini": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 0,
+    "requests": 0
+  },
+  "stub-deepseek": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 0,
+    "requests": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$id": "ResearchCard@1.0",
+  "type": "object",
+  "required": [
+    "domain", "subdomain", "academicField", "speciality", "specialization",
+    "subject", "goal", "tasks", "methods", "researchType",
+    "researchQuestions", "novelty", "practicalValue", "limitations",
+    "expectedResults", "practicalPart", "experimentType",
+    "keyConcepts", "keywords", "technologies",
+    "requiredStandards", "requiredLaws", "legalBase",
+    "expectedStructure", "confidence", "version"
+  ]
+}

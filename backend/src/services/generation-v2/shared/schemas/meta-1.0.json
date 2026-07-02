@@ -1,0 +1,11 @@
+{
+  "$id": "Meta@1.0",
+  "type": "object",
+  "required": ["schemaVersion", "projectId", "producedAt"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "nodeId": { "type": "string" },
+    "projectId": { "type": "string" },
+    "producedAt": { "type": "string" }
+  }
+}

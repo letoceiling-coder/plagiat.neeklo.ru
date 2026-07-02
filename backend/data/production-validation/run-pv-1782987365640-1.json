@@ -1,0 +1,227 @@
+{
+  "runId": "pv-1782987365640-1",
+  "phase": "4B",
+  "startedAt": "2026-07-02T10:16:05.640Z",
+  "finishedAt": "2026-07-02T10:16:05.836Z",
+  "durationMs": 196,
+  "validators": [
+    {
+      "id": "environment",
+      "name": "Environment Validator",
+      "status": "warn",
+      "message": "DATABASE_URL not set; OPENROUTER_API_KEY not set (fallback mode)",
+      "durationMs": 0,
+      "details": {
+        "nodeVersion": "v22.22.0",
+        "platform": "win32",
+        "cwd": "C:\\плагиат\\backend",
+        "aiProvider": "real",
+        "writerAdapterMode": "production",
+        "port": 4000,
+        "hasDatabaseUrl": false,
+        "hasOpenRouter": false,
+        "warnings": [
+          "DATABASE_URL not set",
+          "OPENROUTER_API_KEY not set (fallback mode)"
+        ]
+      }
+    },
+    {
+      "id": "dependency",
+      "name": "Dependency Checker",
+      "status": "pass",
+      "message": "All required packages present (Node v22.22.0)",
+      "durationMs": 0,
+      "details": {
+        "present": [
+          "@prisma/client",
+          "express",
+          "ioredis",
+          "bullmq",
+          "docx"
+        ],
+        "missing": [],
+        "nodeOk": true,
+        "nodeVersion": "v22.22.0"
+      }
+    },
+    {
+      "id": "database",
+      "name": "Database Validator",
+      "status": "skip",
+      "message": "DATABASE_URL not configured",
+      "durationMs": 0
+    },
+    {
+      "id": "redis",
+      "name": "Redis Validator",
+      "status": "fail",
+      "message": "Connection is closed.",
+      "durationMs": 44,
+      "details": {
+        "url": "redis://localhost:6379"
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter Validator",
+      "status": "warn",
+      "message": "OPENROUTER_API_KEY not set — Writer uses runtime fallback",
+      "durationMs": 0,
+      "details": {
+        "model": "deepseek/deepseek-chat",
+        "writerModel": "anthropic/claude-3.5-sonnet",
+        "mode": "fallback"
+      }
+    },
+    {
+      "id": "storage",
+      "name": "Storage Validator",
+      "status": "pass",
+      "message": "Local storage writable at C:\\плагиат\\backend\\storage",
+      "durationMs": 57,
+      "details": {
+        "root": "C:\\плагиат\\backend\\storage",
+        "writable": true
+      }
+    },
+    {
+      "id": "pipeline",
+      "name": "Pipeline Validator",
+      "status": "pass",
+      "message": "16 pipeline stages verified",
+      "durationMs": 0,
+      "details": {
+        "stageCount": 16,
+        "stages": [
+          {
+            "id": "research",
+            "label": "Research"
+          },
+          {
+            "id": "discovery",
+            "label": "Discovery"
+          },
+          {
+            "id": "verification",
+            "label": "Verification"
+          },
+          {
+            "id": "knowledge",
+            "label": "Knowledge"
+          },
+          {
+            "id": "evidence_packs",
+            "label": "Evidence Packs"
+          },
+          {
+            "id": "planning",
+            "label": "Planning"
+          },
+          {
+            "id": "writing_packages",
+            "label": "Writing Packages"
+          },
+          {
+            "id": "generation_intelligence",
+            "label": "Generation Intelligence"
+          },
+          {
+            "id": "execution",
+            "label": "Execution"
+          },
+          {
+            "id": "writer",
+            "label": "Writer"
+          },
+          {
+            "id": "section_merge",
+            "label": "Section Merge"
+          },
+          {
+            "id": "chapter_merge",
+            "label": "Chapter Merge"
+          },
+          {
+            "id": "references",
+            "label": "References"
+          },
+          {
+            "id": "toc",
+            "label": "TOC"
+          },
+          {
+            "id": "docx_export",
+            "label": "DOCX Export"
+          },
+          {
+            "id": "document_validation",
+            "label": "Document Validation"
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": [],
+  "failureInjection": [
+    {
+      "id": "missing-topic",
+      "name": "Missing topic rejection",
+      "injected": true,
+      "recovered": true,
+      "durationMs": 0,
+      "message": "Empty topic correctly rejected at validation layer"
+    },
+    {
+      "id": "invalid-resume",
+      "name": "Invalid resume project id",
+      "injected": true,
+      "recovered": false,
+      "durationMs": 0,
+      "message": "Resume without valid project id would fail at handler (simulated)"
+    },
+    {
+      "id": "cost-cap",
+      "name": "Cost cap boundary",
+      "injected": true,
+      "recovered": true,
+      "durationMs": 0,
+      "message": "Cost 49.9 within cap 50"
+    },
+    {
+      "id": "timeout",
+      "name": "Writer timeout boundary",
+      "injected": true,
+      "recovered": true,
+      "durationMs": 0,
+      "message": "Sub-timeout writer call would succeed"
+    }
+  ],
+  "stressTest": {
+    "concurrency": 6,
+    "iterations": 12,
+    "successRate": 100,
+    "avgLatencyMs": 7,
+    "p95LatencyMs": 8,
+    "errors": [],
+    "durationMs": 74
+  },
+  "memoryLeakTest": {
+    "iterations": 8,
+    "initialHeapMb": 19.2,
+    "finalHeapMb": 19.5,
+    "growthMb": 0.3,
+    "growthPercent": 1.6,
+    "leakSuspected": false,
+    "durationMs": 62
+  },
+  "recoveryTest": {
+    "checkpointModuleOk": true,
+    "resumePathOk": true,
+    "statePersistenceOk": true,
+    "message": "Checkpoint state serializes; resume would continue after writer",
+    "durationMs": 0
+  },
+  "productionReady": false,
+  "readinessScore": 25
+}

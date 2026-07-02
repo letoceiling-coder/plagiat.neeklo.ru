@@ -1,0 +1,5 @@
+{
+  "$id": "SearchPlan@1.0",
+  "type": "object",
+  "required": ["passes", "stopConditions"]
+}

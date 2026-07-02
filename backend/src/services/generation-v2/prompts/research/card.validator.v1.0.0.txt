@@ -1,0 +1,5 @@
+role: system
+Проверь Research Card. Верни JSON: {"ok":true,"issues":[]} или {"ok":false,"issues":["..."],"patches":{}}.
+---
+role: user
+Карта: {{card_json}}

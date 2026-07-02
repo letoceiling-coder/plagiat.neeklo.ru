@@ -1,0 +1,376 @@
+{
+  "runId": "pv-1782987103666-1",
+  "phase": "4B",
+  "startedAt": "2026-07-02T10:11:43.666Z",
+  "finishedAt": "2026-07-02T10:14:44.003Z",
+  "durationMs": 180332,
+  "validators": [
+    {
+      "id": "environment",
+      "name": "Environment Validator",
+      "status": "warn",
+      "message": "DATABASE_URL not set; OPENROUTER_API_KEY not set (fallback mode)",
+      "durationMs": 0,
+      "details": {
+        "nodeVersion": "v22.22.0",
+        "platform": "win32",
+        "cwd": "C:\\плагиат\\backend",
+        "aiProvider": "real",
+        "writerAdapterMode": "production",
+        "port": 4000,
+        "hasDatabaseUrl": false,
+        "hasOpenRouter": false,
+        "warnings": [
+          "DATABASE_URL not set",
+          "OPENROUTER_API_KEY not set (fallback mode)"
+        ]
+      }
+    },
+    {
+      "id": "dependency",
+      "name": "Dependency Checker",
+      "status": "pass",
+      "message": "All required packages present (Node v22.22.0)",
+      "durationMs": 1,
+      "details": {
+        "present": [
+          "@prisma/client",
+          "express",
+          "ioredis",
+          "bullmq",
+          "docx"
+        ],
+        "missing": [],
+        "nodeOk": true,
+        "nodeVersion": "v22.22.0"
+      }
+    },
+    {
+      "id": "database",
+      "name": "Database Validator",
+      "status": "skip",
+      "message": "DATABASE_URL not configured",
+      "durationMs": 0
+    },
+    {
+      "id": "redis",
+      "name": "Redis Validator",
+      "status": "fail",
+      "message": "Connection is closed.",
+      "durationMs": 200,
+      "details": {
+        "url": "redis://localhost:6379"
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter Validator",
+      "status": "warn",
+      "message": "OPENROUTER_API_KEY not set — Writer uses runtime fallback",
+      "durationMs": 0,
+      "details": {
+        "model": "deepseek/deepseek-chat",
+        "writerModel": "anthropic/claude-3.5-sonnet",
+        "mode": "fallback"
+      }
+    },
+    {
+      "id": "storage",
+      "name": "Storage Validator",
+      "status": "pass",
+      "message": "Local storage writable at C:\\плагиат\\backend\\storage",
+      "durationMs": 230,
+      "details": {
+        "root": "C:\\плагиат\\backend\\storage",
+        "writable": true
+      }
+    },
+    {
+      "id": "pipeline",
+      "name": "Pipeline Validator",
+      "status": "pass",
+      "message": "16 pipeline stages verified",
+      "durationMs": 0,
+      "details": {
+        "stageCount": 16,
+        "stages": [
+          {
+            "id": "research",
+            "label": "Research"
+          },
+          {
+            "id": "discovery",
+            "label": "Discovery"
+          },
+          {
+            "id": "verification",
+            "label": "Verification"
+          },
+          {
+            "id": "knowledge",
+            "label": "Knowledge"
+          },
+          {
+            "id": "evidence_packs",
+            "label": "Evidence Packs"
+          },
+          {
+            "id": "planning",
+            "label": "Planning"
+          },
+          {
+            "id": "writing_packages",
+            "label": "Writing Packages"
+          },
+          {
+            "id": "generation_intelligence",
+            "label": "Generation Intelligence"
+          },
+          {
+            "id": "execution",
+            "label": "Execution"
+          },
+          {
+            "id": "writer",
+            "label": "Writer"
+          },
+          {
+            "id": "section_merge",
+            "label": "Section Merge"
+          },
+          {
+            "id": "chapter_merge",
+            "label": "Chapter Merge"
+          },
+          {
+            "id": "references",
+            "label": "References"
+          },
+          {
+            "id": "toc",
+            "label": "TOC"
+          },
+          {
+            "id": "docx_export",
+            "label": "DOCX Export"
+          },
+          {
+            "id": "document_validation",
+            "label": "Document Validation"
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenarioId": "topics-10",
+      "label": "10 topics",
+      "topicCount": 10,
+      "mode": "benchmark",
+      "costUsd": 0.3097,
+      "durationMs": 62,
+      "errors": [],
+      "errorCount": 0,
+      "successRate": 100,
+      "qualityScore": 99.2,
+      "casesPassed": 10,
+      "casesTotal": 10,
+      "resources": {
+        "memoryMb": {
+          "peak": 98.1,
+          "avg": 94,
+          "final": 98.1
+        },
+        "cpuPercent": {
+          "peak": 0,
+          "avg": 0
+        },
+        "redis": {
+          "connected": false,
+          "memoryBytes": null,
+          "opsEstimate": 5
+        },
+        "postgresql": {
+          "connected": false,
+          "queryCount": 0,
+          "avgLatencyMs": null
+        }
+      },
+      "startedAt": "2026-07-02T10:11:43.905Z",
+      "finishedAt": "2026-07-02T10:11:43.970Z"
+    },
+    {
+      "scenarioId": "topics-50",
+      "label": "50 topics",
+      "topicCount": 50,
+      "mode": "benchmark",
+      "costUsd": 1.5633,
+      "durationMs": 180,
+      "errors": [],
+      "errorCount": 0,
+      "successRate": 100,
+      "qualityScore": 99.2,
+      "casesPassed": 50,
+      "casesTotal": 50,
+      "resources": {
+        "memoryMb": {
+          "peak": 98.1,
+          "avg": 95.5,
+          "final": 97.6
+        },
+        "cpuPercent": {
+          "peak": 0,
+          "avg": 0
+        },
+        "redis": {
+          "connected": false,
+          "memoryBytes": null,
+          "opsEstimate": 8
+        },
+        "postgresql": {
+          "connected": false,
+          "queryCount": 0,
+          "avgLatencyMs": null
+        }
+      },
+      "startedAt": "2026-07-02T10:11:43.970Z",
+      "finishedAt": "2026-07-02T10:11:44.152Z"
+    },
+    {
+      "scenarioId": "topics-100",
+      "label": "100 topics",
+      "topicCount": 100,
+      "mode": "benchmark",
+      "costUsd": 3.1266,
+      "durationMs": 119900,
+      "errors": [],
+      "errorCount": 0,
+      "successRate": 100,
+      "qualityScore": 99.2,
+      "casesPassed": 100,
+      "casesTotal": 100,
+      "resources": {
+        "memoryMb": {
+          "peak": 98.1,
+          "avg": 81.8,
+          "final": 84.6
+        },
+        "cpuPercent": {
+          "peak": 0,
+          "avg": 0
+        },
+        "redis": {
+          "connected": false,
+          "memoryBytes": null,
+          "opsEstimate": 303
+        },
+        "postgresql": {
+          "connected": false,
+          "queryCount": 0,
+          "avgLatencyMs": null
+        }
+      },
+      "startedAt": "2026-07-02T10:11:44.152Z",
+      "finishedAt": "2026-07-02T10:13:44.054Z"
+    },
+    {
+      "scenarioId": "topics-1000",
+      "label": "1000 topics (load simulation)",
+      "topicCount": 1000,
+      "mode": "load-simulation",
+      "costUsd": 30.9486,
+      "durationMs": 59900,
+      "errors": [],
+      "errorCount": 0,
+      "successRate": 100,
+      "qualityScore": 99.2,
+      "casesPassed": 1000,
+      "casesTotal": 1000,
+      "resources": {
+        "memoryMb": {
+          "peak": 98.1,
+          "avg": 82.9,
+          "final": 85.5
+        },
+        "cpuPercent": {
+          "peak": 0,
+          "avg": 0
+        },
+        "redis": {
+          "connected": false,
+          "memoryBytes": null,
+          "opsEstimate": 451
+        },
+        "postgresql": {
+          "connected": false,
+          "queryCount": 0,
+          "avgLatencyMs": null
+        }
+      },
+      "startedAt": "2026-07-02T10:13:44.054Z",
+      "finishedAt": "2026-07-02T10:14:43.954Z"
+    }
+  ],
+  "failureInjection": [
+    {
+      "id": "missing-topic",
+      "name": "Missing topic rejection",
+      "injected": true,
+      "recovered": true,
+      "durationMs": 1,
+      "message": "Empty topic correctly rejected at validation layer"
+    },
+    {
+      "id": "invalid-resume",
+      "name": "Invalid resume project id",
+      "injected": true,
+      "recovered": false,
+      "durationMs": 0,
+      "message": "Resume without valid project id would fail at handler (simulated)"
+    },
+    {
+      "id": "cost-cap",
+      "name": "Cost cap boundary",
+      "injected": true,
+      "recovered": true,
+      "durationMs": 0,
+      "message": "Cost 49.9 within cap 50"
+    },
+    {
+      "id": "timeout",
+      "name": "Writer timeout boundary",
+      "injected": true,
+      "recovered": true,
+      "durationMs": 0,
+      "message": "Sub-timeout writer call would succeed"
+    }
+  ],
+  "stressTest": {
+    "concurrency": 3,
+    "iterations": 12,
+    "successRate": 100,
+    "avgLatencyMs": 3,
+    "p95LatencyMs": 3,
+    "errors": [],
+    "durationMs": 37
+  },
+  "memoryLeakTest": {
+    "iterations": 4,
+    "initialHeapMb": 19.9,
+    "finalHeapMb": 19.5,
+    "growthMb": -0.4,
+    "growthPercent": -2,
+    "leakSuspected": false,
+    "durationMs": 10
+  },
+  "recoveryTest": {
+    "checkpointModuleOk": true,
+    "resumePathOk": true,
+    "statePersistenceOk": true,
+    "message": "Checkpoint state serializes; resume would continue after writer",
+    "durationMs": 0
+  },
+  "productionReady": true,
+  "readinessScore": 72
+}

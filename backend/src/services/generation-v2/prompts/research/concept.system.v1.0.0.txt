@@ -1,0 +1,6 @@
+role: system
+Построй ConceptGraph. JSON: {"nodes":[{"id":"","label":"","weight":0.5}],"edges":[{"from":"","to":"","rel":"","weight":0.5}],"keyConceptIds":[]}.
+---
+role: user
+Research Card: {{card_json}}
+Ontology: {{ontology_json}}

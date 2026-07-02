@@ -1,0 +1,687 @@
+[
+  {
+    "id": "d31b6c67-f688-4432-ab33-d85295f3607a",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineProjectCreated",
+    "payload": {
+      "phase": "4A"
+    },
+    "createdAt": "2026-07-02T18:36:43.575Z"
+  },
+  {
+    "id": "78fa8e0e-a935-4d8d-bda8-891033dce069",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T18:36:43.588Z"
+  },
+  {
+    "id": "2b25e4f3-2a58-4838-b4c1-998d5669e969",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "ResearchStarted",
+    "payload": {
+      "topic": "Разработка системы искусственного интеллекта для автоматизации подготовки выпускных квалификационных работ"
+    },
+    "createdAt": "2026-07-02T18:36:43.596Z"
+  },
+  {
+    "id": "e1fd4ef2-cc17-407f-88bd-c759d96d5552",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "TaxonomyCompleted",
+    "payload": {
+      "domain": "it"
+    },
+    "createdAt": "2026-07-02T18:36:44.883Z"
+  },
+  {
+    "id": "f6cadec7-4acd-4c49-807a-fb66d9cfe02c",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourceDiscoveryStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T18:37:54.003Z"
+  },
+  {
+    "id": "833759ba-71f5-4666-8a11-e4cd3c79ad84",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourcesReady",
+    "payload": {
+      "count": 99,
+      "avgScore": 50,
+      "durationMs": 107958,
+      "qualityRatio": 1
+    },
+    "createdAt": "2026-07-02T18:39:42.097Z"
+  },
+  {
+    "id": "1527c34a-209f-460a-83dc-25ff3a24b632",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourceVerificationStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T18:39:42.103Z"
+  },
+  {
+    "id": "6dc5cebb-d196-47a4-8704-4d92042ed2ca",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourcesVerified",
+    "payload": {
+      "rejected": 5,
+      "verified": 65,
+      "durationMs": 371611,
+      "successRate": 0.9285714285714286,
+      "avgSourceScore": 83,
+      "avgVerificationMs": 5309
+    },
+    "createdAt": "2026-07-02T18:45:53.755Z"
+  },
+  {
+    "id": "4ec9e112-cbab-42f7-8de6-a71fcee42956",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeIngestStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T18:45:53.763Z"
+  },
+  {
+    "id": "e8efbed6-4a30-42f9-a97b-5feb16cb937d",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeIngestCompleted",
+    "payload": {
+      "claims": 0,
+      "failed": 0,
+      "skipped": 5,
+      "concepts": 260,
+      "entities": 234,
+      "evidence": 399,
+      "relations": 776,
+      "durationMs": 449,
+      "knowledgeObjects": 65,
+      "avgClaimsPerSource": 0
+    },
+    "createdAt": "2026-07-02T18:45:54.268Z"
+  },
+  {
+    "id": "0aaac6ce-6a74-4a4d-b114-54d676aab942",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeNormalizationStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T18:45:54.272Z"
+  },
+  {
+    "id": "9a23ef8c-02b0-4a2d-86ff-a5501003eaee",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeNormalized",
+    "payload": {
+      "phase": "1C.2",
+      "valid": true,
+      "aliases": 3,
+      "durationMs": 4450,
+      "graphEdges": 750,
+      "graphNodes": 645,
+      "mergedClaims": 13,
+      "conceptMerged": 256,
+      "contradictions": 0,
+      "mergedEvidence": 13,
+      "relationsDeduped": 26,
+      "canonicalEntities": 190,
+      "duplicateKnowledge": 2
+    },
+    "createdAt": "2026-07-02T18:46:01.026Z"
+  },
+  {
+    "id": "8972bab8-6cbc-4b9c-a7ad-99aa985eb3bc",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "EvidencePacksStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T18:46:01.029Z"
+  },
+  {
+    "id": "ee28c65d-2b23-4690-bb30-29eaf0bf9809",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "EvidencePacksReady",
+    "payload": {
+      "phase": "1C.3",
+      "coverage": 1,
+      "packCount": 69,
+      "durationMs": 48,
+      "topicPacks": 1,
+      "sourcePacks": 65,
+      "chapterPacks": 3,
+      "avgConfidence": 0.664,
+      "missingKnowledge": [],
+      "knowledgeCompleteness": 0.899
+    },
+    "createdAt": "2026-07-02T18:46:01.469Z"
+  },
+  {
+    "id": "beb303e5-a15f-432c-b19a-2206b4006c7a",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "ResearchReadinessStarted",
+    "payload": {
+      "retryAttempt": 0
+    },
+    "createdAt": "2026-07-02T18:46:01.473Z"
+  },
+  {
+    "id": "a68aaa84-6716-4c3d-ab89-a039a826af60",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "WorkflowError",
+    "payload": {
+      "phase": "1C.4",
+      "message": "card.researchQuestions is not iterable (cannot read property undefined)"
+    },
+    "createdAt": "2026-07-02T18:46:01.537Z"
+  },
+  {
+    "id": "d9fae75a-51e0-4cc1-817d-50f61fdfa021",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T18:55:44.527Z"
+  },
+  {
+    "id": "da3f91b6-8865-4067-9544-f551545a4c1d",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "ResearchStarted",
+    "payload": {
+      "topic": "Разработка системы искусственного интеллекта для автоматизации подготовки выпускных квалификационных работ"
+    },
+    "createdAt": "2026-07-02T18:55:44.535Z"
+  },
+  {
+    "id": "5ff70075-216d-4e65-b49a-6171c84d9485",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "TaxonomyCompleted",
+    "payload": {
+      "domain": "it"
+    },
+    "createdAt": "2026-07-02T18:55:45.564Z"
+  },
+  {
+    "id": "f7c2f095-96e6-49d5-a810-c34985590575",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourceDiscoveryStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T18:57:14.588Z"
+  },
+  {
+    "id": "7786d81f-6635-464e-9093-a83a6ee56948",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourcesReady",
+    "payload": {
+      "count": 97,
+      "avgScore": 46,
+      "durationMs": 91083,
+      "qualityRatio": 1
+    },
+    "createdAt": "2026-07-02T18:58:45.848Z"
+  },
+  {
+    "id": "1db0fa37-9305-4b11-b5c5-3a0c466b43cc",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourceVerificationStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T18:58:45.857Z"
+  },
+  {
+    "id": "525625a9-12a9-4342-913a-a55e9dac8c17",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "SourcesVerified",
+    "payload": {
+      "rejected": 8,
+      "verified": 132,
+      "durationMs": 574512,
+      "successRate": 0.9428571428571428,
+      "avgSourceScore": 81,
+      "avgVerificationMs": 4104
+    },
+    "createdAt": "2026-07-02T19:08:20.470Z"
+  },
+  {
+    "id": "8769ec4c-fa1c-486b-8db8-083ea165dfa1",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeIngestStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T19:08:20.481Z"
+  },
+  {
+    "id": "a92b8daf-da4d-4f61-bf78-fc973f235a9e",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeIngestCompleted",
+    "payload": {
+      "claims": 0,
+      "failed": 0,
+      "skipped": 8,
+      "concepts": 528,
+      "entities": 470,
+      "evidence": 746,
+      "relations": 1427,
+      "durationMs": 1300,
+      "knowledgeObjects": 132,
+      "avgClaimsPerSource": 0
+    },
+    "createdAt": "2026-07-02T19:08:21.880Z"
+  },
+  {
+    "id": "45ffcc73-17d2-46cf-aa0c-550e36ad7cf4",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeNormalizationStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T19:08:21.885Z"
+  },
+  {
+    "id": "308adf3d-0798-491d-84aa-341159711c85",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "KnowledgeNormalized",
+    "payload": {
+      "phase": "1C.2",
+      "valid": true,
+      "aliases": 30,
+      "durationMs": 14526,
+      "graphEdges": 1307,
+      "graphNodes": 1167,
+      "mergedClaims": 82,
+      "conceptMerged": 524,
+      "contradictions": 0,
+      "mergedEvidence": 77,
+      "relationsDeduped": 120,
+      "canonicalEntities": 367,
+      "duplicateKnowledge": 17
+    },
+    "createdAt": "2026-07-02T19:08:40.750Z"
+  },
+  {
+    "id": "0035ca77-8da8-49e9-a90e-8e4a18284dfa",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "EvidencePacksStarted",
+    "payload": {},
+    "createdAt": "2026-07-02T19:08:40.752Z"
+  },
+  {
+    "id": "210f4f0b-59fa-498b-8a5a-5196afa38672",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "EvidencePacksReady",
+    "payload": {
+      "phase": "1C.3",
+      "coverage": 1,
+      "packCount": 136,
+      "durationMs": 111,
+      "topicPacks": 1,
+      "sourcePacks": 132,
+      "chapterPacks": 3,
+      "avgConfidence": 0.62,
+      "missingKnowledge": [],
+      "knowledgeCompleteness": 0.886
+    },
+    "createdAt": "2026-07-02T19:08:41.561Z"
+  },
+  {
+    "id": "fb3e910d-10d8-44c0-bd0e-af291069239a",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "ResearchReadinessStarted",
+    "payload": {
+      "retryAttempt": 0
+    },
+    "createdAt": "2026-07-02T19:08:41.565Z"
+  },
+  {
+    "id": "0cb5cb1b-21e9-424a-8a86-cf1bfb3420a9",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "ResearchReadinessCompleted",
+    "payload": {
+      "passed": true,
+      "decision": "proceed",
+      "durationMs": 124,
+      "readinessScore": 89
+    },
+    "createdAt": "2026-07-02T19:08:41.689Z"
+  },
+  {
+    "id": "310d6e68-c271-4756-b046-f349b0af12d6",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "ResearchCompleted",
+    "payload": {
+      "phase": "1A+1B.1+1B.2+1C.1+1C.2+1C.3+1C.4",
+      "domain": "it",
+      "cardVersion": 1,
+      "sourceCount": 140,
+      "mergedClaims": 82,
+      "verifiedCount": 132,
+      "contradictions": 0,
+      "readinessScore": 89,
+      "claimsExtracted": 0,
+      "readinessPassed": true,
+      "knowledgeObjects": 132,
+      "readinessRetries": 0,
+      "canonicalEntities": 367,
+      "evidencePackCount": 136,
+      "readinessDecision": "proceed",
+      "knowledgeCompleteness": 0.886,
+      "verificationSuccessRate": 0.9428571428571428
+    },
+    "createdAt": "2026-07-02T19:08:41.789Z"
+  },
+  {
+    "id": "dd064592-d5cc-4e9e-9c4d-8e82dfdb4ed4",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PlanningStarted",
+    "payload": {
+      "phase": "2A"
+    },
+    "createdAt": "2026-07-02T19:08:41.809Z"
+  },
+  {
+    "id": "71f8cd65-9f14-458a-a0a0-33c45d910fd0",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:09:15.678Z"
+  },
+  {
+    "id": "3c14b286-a3a0-4573-a457-9e076704c35d",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PlanningStarted",
+    "payload": {
+      "phase": "2A"
+    },
+    "createdAt": "2026-07-02T19:09:15.694Z"
+  },
+  {
+    "id": "7dacebbc-f53c-478d-a186-a1879dab6f99",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:10:25.196Z"
+  },
+  {
+    "id": "383c22bd-c783-4f7c-ae9f-0592afbe7e4e",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PlanningStarted",
+    "payload": {
+      "phase": "2A"
+    },
+    "createdAt": "2026-07-02T19:10:25.212Z"
+  },
+  {
+    "id": "8d28f6e4-6093-4040-944d-742bd3dfb688",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:10:51.561Z"
+  },
+  {
+    "id": "c7866446-4fad-4050-b4c0-16a766e3cafc",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PlanningStarted",
+    "payload": {
+      "phase": "2A"
+    },
+    "createdAt": "2026-07-02T19:10:51.579Z"
+  },
+  {
+    "id": "a99c9fa5-98cd-4196-ac83-b56f55876b4e",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PlanningCompleted",
+    "payload": {
+      "phase": "2A",
+      "durationMs": 183,
+      "chapterPlans": 3,
+      "outlineScore": 90
+    },
+    "createdAt": "2026-07-02T19:10:51.759Z"
+  },
+  {
+    "id": "41210328-a2d8-4be8-abc4-d78a08c1192e",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "planning"
+    },
+    "createdAt": "2026-07-02T19:10:51.768Z"
+  },
+  {
+    "id": "a9608749-25d9-4c39-ade3-c4b4675588b1",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "WritingPreparationStarted",
+    "payload": {
+      "phase": "2B"
+    },
+    "createdAt": "2026-07-02T19:10:51.777Z"
+  },
+  {
+    "id": "96290aa9-df0d-4956-8425-1b61aba0d290",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:11:36.720Z"
+  },
+  {
+    "id": "143504dc-9fa3-4553-ac1e-c2984ff875a1",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "WritingPreparationStarted",
+    "payload": {
+      "phase": "2B"
+    },
+    "createdAt": "2026-07-02T19:11:36.735Z"
+  },
+  {
+    "id": "e2f563ac-99b4-4eed-a3cf-f986acfadf69",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:12:32.276Z"
+  },
+  {
+    "id": "218e1811-2e72-4d5b-b8ec-e1c4260b09c7",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "WritingPreparationStarted",
+    "payload": {
+      "phase": "2B"
+    },
+    "createdAt": "2026-07-02T19:12:32.292Z"
+  },
+  {
+    "id": "80b256f0-1472-495e-a0c3-06c9c414c7a8",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "WritingPreparationCompleted",
+    "payload": {
+      "phase": "2B",
+      "durationMs": 4849,
+      "readinessScore": 100,
+      "sectionPackages": 9,
+      "avgPackageSizeBytes": 521005
+    },
+    "createdAt": "2026-07-02T19:12:37.141Z"
+  },
+  {
+    "id": "e020f332-fe55-4e56-9108-b6e58be8fae1",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "writing_packages"
+    },
+    "createdAt": "2026-07-02T19:12:40.321Z"
+  },
+  {
+    "id": "a62e91c7-2570-4060-984b-97921d2f9f50",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "GenerationIntelligenceStarted",
+    "payload": {
+      "phase": "2C"
+    },
+    "createdAt": "2026-07-02T19:12:43.058Z"
+  },
+  {
+    "id": "f1529f85-a478-4951-9a28-09b1eb2ad2dd",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "GenerationIntelligenceCompleted",
+    "payload": {
+      "phase": "2C",
+      "tasks": 9,
+      "durationMs": 6651,
+      "estimatedTimeMs": 106400,
+      "estimatedCostUsd": 1.22
+    },
+    "createdAt": "2026-07-02T19:12:49.709Z"
+  },
+  {
+    "id": "451ab223-5e87-4385-95da-c96ae7867f6e",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "generation_intelligence"
+    },
+    "createdAt": "2026-07-02T19:12:56.229Z"
+  },
+  {
+    "id": "d5655b19-4d1d-481f-b70e-d3f5cd94d840",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "execution"
+    },
+    "createdAt": "2026-07-02T19:13:07.499Z"
+  },
+  {
+    "id": "11e9d403-801d-4f8e-8f1a-9f40fc41d262",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:14:59.223Z"
+  },
+  {
+    "id": "eb09dfec-9ddc-4791-b139-c37420f7f2fc",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:21:03.211Z"
+  },
+  {
+    "id": "5a9db863-9998-42a6-a1da-1015469df15a",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:25:06.120Z"
+  },
+  {
+    "id": "1846f1f9-e675-4180-9d90-a718037facdf",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:28:21.323Z"
+  },
+  {
+    "id": "dc6b8aa3-2056-432b-be97-92eda268816a",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStarted",
+    "payload": {
+      "runId": "pipe-1783017403580-1"
+    },
+    "createdAt": "2026-07-02T19:32:29.438Z"
+  },
+  {
+    "id": "edaf4abe-557c-44b5-bfd9-722cfa977e75",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "writer"
+    },
+    "createdAt": "2026-07-02T19:37:33.217Z"
+  },
+  {
+    "id": "7e73b510-9848-4e72-81d8-ea9723e04a2d",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "section_merge"
+    },
+    "createdAt": "2026-07-02T19:37:51.993Z"
+  },
+  {
+    "id": "f2f07344-58d3-4712-a2bf-9cdf24307e03",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "chapter_merge"
+    },
+    "createdAt": "2026-07-02T19:38:05.366Z"
+  },
+  {
+    "id": "44ab5224-7216-4039-9375-637536d4d24d",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "references"
+    },
+    "createdAt": "2026-07-02T19:38:17.790Z"
+  },
+  {
+    "id": "a6d01ae2-06af-4c07-ac45-a469fdc4c410",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "toc"
+    },
+    "createdAt": "2026-07-02T19:38:30.437Z"
+  },
+  {
+    "id": "62125ee6-61eb-4928-85ca-83342c2b430e",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "docx_export"
+    },
+    "createdAt": "2026-07-02T19:38:43.375Z"
+  },
+  {
+    "id": "e8ccb7e8-696d-47b6-a42d-9f519ef46f22",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineStageCompleted",
+    "payload": {
+      "stageId": "document_validation"
+    },
+    "createdAt": "2026-07-02T19:39:00.358Z"
+  },
+  {
+    "id": "e26562aa-3bda-4c96-98e7-0c6636d73027",
+    "projectId": "4096ec20-f438-4cf2-bcf8-8aabd45040ee",
+    "type": "PipelineCompleted",
+    "payload": {
+      "runId": "pipe-1783017403580-1",
+      "metrics": {
+        "tokensIn": 8954,
+        "tokensOut": 11372,
+        "totalWords": 4220,
+        "qualityScore": null,
+        "totalCostUsd": 0.197442,
+        "docxSizeBytes": 36610,
+        "chaptersMerged": 3,
+        "totalElapsedMs": 357291,
+        "referencesCount": 132,
+        "sectionsWritten": 9,
+        "avgWordsPerSection": 469
+      }
+    },
+    "createdAt": "2026-07-02T19:39:12.152Z"
+  }
+]

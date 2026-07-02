@@ -1,0 +1,16 @@
+{
+  "$id": "ProjectStatus@1.0",
+  "type": "object",
+  "required": ["id", "status", "progress", "workflowState", "pipelineVersion"],
+  "properties": {
+    "id": { "type": "string" },
+    "status": { "type": "string" },
+    "progress": { "type": "number" },
+    "workflowState": { "type": "string" },
+    "pipelineVersion": { "type": "string" },
+    "scoreAp": { "type": ["number", "null"] },
+    "errorText": { "type": ["string", "null"] },
+    "hasDocx": { "type": "boolean" },
+    "hasPdf": { "type": "boolean" }
+  }
+}

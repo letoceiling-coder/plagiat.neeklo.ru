@@ -1,0 +1,5 @@
+{
+  "$id": "OntologyTree@1.0",
+  "type": "object",
+  "required": ["root", "nodes", "edges"]
+}

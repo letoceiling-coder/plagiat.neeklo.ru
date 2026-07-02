@@ -1,0 +1,742 @@
+// Prisma schema — сервис антиплагиата и AI-рерайтинга (ТЗ neeklo.studio v1.0)
+// БД: PostgreSQL (совместимо с Supabase).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  operator
+}
+
+enum OrderStatus {
+  queued // В очереди
+  checking_before // Проверяется (до)
+  rewriting // Рерайтится
+  checking_after // Проверяется (после)
+  generating_report // Формирование отчёта
+  done // Готов
+  error // Ошибка
+}
+
+enum ProcessMode {
+  uniqueness // 1 — Повышение уникальности
+  deai // 2 — Удаление AI-контента
+  full // 3 — Комплексный
+  check_only // 4 — Только проверка (без рерайта)
+}
+
+enum GenerationStatus {
+  draft
+  researching
+  plan_ready
+  confirmed
+  writing
+  fact_check
+  exporting
+  ap_check
+  done
+  error
+}
+
+enum SourceVerification {
+  pending
+  verified
+  rejected
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(operator)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders Order[]
+
+  @@map("users")
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  userId    String?
+  user      User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  fileName  String
+  fileUrl   String // ключ исходного файла в хранилище
+  fileType  String // docx | pdf | doc
+  fileSize  Int     @default(0)
+  pages     Int     @default(0)
+  author    String? // из метаданных документа
+
+  source    String? // источник заказа: web | telegram
+  tgChatId  String? // chat id Telegram для уведомления о готовности
+
+  mode      ProcessMode @default(full)
+  status    OrderStatus @default(queued)
+  progress  Int         @default(0) // 0..100
+  errorText String?
+
+  // Проценты Антиплагиата
+  scoreBefore       Float? // % оригинальности до
+  scoreAfter        Float? // % оригинальности после
+  matchBefore       Float?
+  matchAfter        Float?
+  citationBefore    Float?
+  citationAfter     Float?
+
+  // Артефакты
+  resultUrl         String? // переработанный .docx
+  reportBeforeUrl   String? // PDF отчёт Антиплагиата ДО
+  reportAfterUrl    String? // PDF отчёт Антиплагиата ПОСЛЕ
+  reportDetailedUrl String? // собственный подробный PDF-отчёт
+
+  // Подробные данные отчёта (источники, пофрагментный разбор и т.д.)
+  reportData Json?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  expiresAt DateTime? // автоудаление файлов
+
+  logs QueueLog[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model Setting {
+  key       String   @id
+  value     String // строка/JSON; секреты хранятся в зашифрованном виде
+  encrypted Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+model QueueLog {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  step      String
+  status    String // started | success | error
+  message   String?
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@map("queue_logs")
+}
+
+model GenerationProject {
+  id             String           @id @default(uuid())
+  sessionToken   String
+  topic          String
+  workType       String           @default("vkr")
+  targetPages    Int              @default(65)
+  domain         String?
+  status         GenerationStatus @default(draft)
+  progress       Int              @default(0)
+  outlineJson    Json?
+  outlineVersion Int              @default(1)
+  metadata       Json?
+  previewHtml    String?
+  docxUrl        String?
+  pdfUrl         String?
+  scoreAp        Float?
+  errorText      String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  expiresAt      DateTime?
+
+  sources  GenerationSource[]
+  sections GenerationSection[]
+  figures  GenerationFigure[]
+  logs     GenerationLog[]
+
+  @@index([status])
+  @@index([sessionToken])
+  @@index([createdAt])
+  @@map("generation_projects")
+}
+
+model GenerationSource {
+  id             String             @id @default(uuid())
+  projectId      String
+  project        GenerationProject  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  provider       String
+  sourceType     String
+  title          String
+  authors        String[]           @default([])
+  year           Int?
+  publisher      String?
+  url            String?
+  externalId     String?
+  verification   SourceVerification @default(pending)
+  parsedExcerpt  String?
+  metadata       Json?
+  createdAt      DateTime           @default(now())
+
+  @@index([projectId])
+  @@index([verification])
+  @@map("generation_sources")
+}
+
+model GenerationSection {
+  id          String            @id @default(uuid())
+  projectId   String
+  project     GenerationProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind        String
+  chapterNum  Int?
+  sectionNum  Int?
+  sortOrder   Int               @default(0)
+  title       String
+  targetWords Int               @default(3500)
+  content     String?
+  status      String            @default("pending")
+  sourceIds   String[]          @default([])
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([projectId])
+  @@map("generation_sections")
+}
+
+model GenerationFigure {
+  id        String            @id @default(uuid())
+  projectId String
+  project   GenerationProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind      String            // table | chart | diagram
+  caption   String
+  number    Int
+  sectionId String?
+  dataJson  Json?
+  imageKey  String?
+  sortOrder Int               @default(0)
+  createdAt DateTime          @default(now())
+
+  @@index([projectId])
+  @@map("generation_figures")
+}
+
+model GenerationLog {
+  id        String            @id @default(uuid())
+  projectId String
+  project   GenerationProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  step      String
+  status    String
+  message   String?
+  createdAt DateTime          @default(now())
+
+  @@index([projectId])
+  @@map("generation_logs")
+}
+
+// ─── V2 Generation Platform (Phase 0 scaffold) — не связано с V1 ───
+
+enum GenerationV2Status {
+  draft
+  researching
+  research_failed
+  plan_ready
+  planning
+  awaiting_approval
+  confirmed
+  writing
+  fact_checking
+  editing
+  terminology
+  consistency
+  experiment
+  statistics
+  figures
+  quality_gate
+  quality_failed
+  ap_check
+  exporting
+  done
+  error
+}
+
+model GenerationV2Project {
+  id              String               @id @default(uuid())
+  sessionToken    String
+  topic           String
+  workType        String               @default("vkr")
+  pipelineVersion String               @default("2.0.0")
+  targetPages     Int                  @default(65)
+  domain          String?
+  status          GenerationV2Status   @default(draft)
+  progress        Int                  @default(0)
+  metadata        Json?
+  previewHtml     String?
+  docxUrl         String?
+  pdfUrl          String?
+  scoreAp         Float?
+  errorText       String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  expiresAt       DateTime?
+
+  researchCard    GenerationV2ResearchCard?
+  workflow        GenerationV2WorkflowInstance?
+  projectMemory   GenerationV2ProjectMemory?
+  experiment      GenerationV2Experiment?
+  qualityReport   GenerationV2QualityReport?
+  sources         GenerationV2Source[]
+  knowledgeObjects GenerationV2KnowledgeObject[]
+  knowledgeGraph   GenerationV2KnowledgeGraph?
+  evidencePacks    GenerationV2EvidencePack[]
+  sections        GenerationV2Section[]
+  chapterPlans    GenerationV2ChapterPlan[]
+  figures         GenerationV2Figure[]
+  claims          GenerationV2Claim[]
+  entities        GenerationV2Entity[]
+  concepts        GenerationV2Concept[]
+  relations       GenerationV2Relation[]
+  events          GenerationV2Event[]
+  metrics         GenerationV2Metrics[]
+  logs            GenerationV2Log[]
+  statisticsRuns  GenerationV2StatisticsRun[]
+
+  @@index([status])
+  @@index([sessionToken])
+  @@index([createdAt])
+  @@map("generation_v2_projects")
+}
+
+model GenerationV2ResearchCard {
+  id               String              @id @default(uuid())
+  projectId        String              @unique
+  project          GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  version          Int                 @default(1)
+  cardJson         Json?
+  ontologyJson     Json?
+  conceptGraphJson Json?
+  searchGraphJson  Json?
+  researchMemoryJson Json?
+  approvedAt       DateTime?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  @@map("generation_v2_research_cards")
+}
+
+model GenerationV2WorkflowInstance {
+  id               String              @id @default(uuid())
+  projectId        String              @unique
+  project          GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workflowId       String              @default("vkr-generation-v2")
+  workflowVersion  String              @default("2.0.0")
+  currentState     GenerationV2Status  @default(draft)
+  stateJson        Json?
+  rollbackStack    Json?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  checkpoints      GenerationV2Checkpoint[]
+  nodeResults      GenerationV2NodeResult[]
+
+  @@map("generation_v2_workflow_instances")
+}
+
+model GenerationV2Checkpoint {
+  id                 String                       @id @default(uuid())
+  workflowInstanceId String
+  workflow           GenerationV2WorkflowInstance @relation(fields: [workflowInstanceId], references: [id], onDelete: Cascade)
+  name               String
+  blobJson           Json
+  createdAt          DateTime                     @default(now())
+
+  @@index([workflowInstanceId])
+  @@map("generation_v2_checkpoints")
+}
+
+model GenerationV2NodeResult {
+  id                 String                       @id @default(uuid())
+  workflowInstanceId String
+  workflow           GenerationV2WorkflowInstance @relation(fields: [workflowInstanceId], references: [id], onDelete: Cascade)
+  nodeId             String
+  status             String
+  outputJson         Json?
+  metricsJson        Json?
+  startedAt          DateTime
+  finishedAt         DateTime?
+
+  @@index([workflowInstanceId, nodeId])
+  @@map("generation_v2_node_results")
+}
+
+model GenerationV2Source {
+  id            String              @id @default(uuid())
+  projectId     String
+  project       GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  provider      String
+  sourceType    String
+  title         String
+  authors       String[]            @default([])
+  year          Int?
+  publisher     String?
+  url           String?
+  externalId    String?
+  verification  String              @default("pending")
+  parsedExcerpt String?
+  verificationV2 Json?
+  scoresJson    Json?
+  metadata      Json?
+  userExcluded  Boolean             @default(false)
+  userPinned    Boolean             @default(false)
+  userMandatory Boolean             @default(false)
+  verifiedAt    DateTime?
+  createdAt     DateTime            @default(now())
+
+  chunks   GenerationV2Chunk[]
+  claims   GenerationV2Claim[]
+  evidence GenerationV2Evidence[]
+  knowledgeObject GenerationV2KnowledgeObject?
+
+  @@index([projectId])
+  @@map("generation_v2_sources")
+}
+
+model GenerationV2KnowledgeObject {
+  id         String              @id @default(uuid())
+  projectId  String
+  project    GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sourceId   String              @unique
+  source     GenerationV2Source  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  summary    String
+  status     String              @default("ingested")
+  objectJson Json
+  metadata   Json?
+  ingestedAt DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  @@index([projectId])
+  @@map("generation_v2_knowledge_objects")
+}
+
+model GenerationV2KnowledgeGraph {
+  id             String              @id @default(uuid())
+  projectId      String              @unique
+  project        GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  version        String              @default("1.0.0")
+  graphJson      Json
+  metricsJson    Json?
+  validationJson Json?
+  normalizedAt   DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@map("generation_v2_knowledge_graphs")
+}
+
+model GenerationV2EvidencePack {
+  id            String              @id @default(uuid())
+  projectId     String
+  project       GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  packType      String
+  packKey       String
+  topic         String
+  summary       String
+  packJson      Json
+  confidence    Float               @default(0)
+  coverage      Float               @default(0)
+  rankedScore   Float               @default(0)
+  citationsJson Json?
+  metadata      Json?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@unique([projectId, packType, packKey])
+  @@index([projectId, packType])
+  @@map("generation_v2_evidence_packs")
+}
+
+model GenerationV2Chunk {
+  id         String              @id @default(uuid())
+  projectId  String
+  sourceId   String
+  source     GenerationV2Source  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  chunkIndex Int
+  text       String
+  tokenCount Int                 @default(0)
+  metadata   Json?
+  createdAt  DateTime            @default(now())
+
+  evidence   GenerationV2Evidence[]
+
+  @@index([projectId])
+  @@index([sourceId])
+  @@map("generation_v2_chunks")
+}
+
+model GenerationV2Embedding {
+  id          String            @id @default(uuid())
+  projectId   String
+  targetKind  String
+  targetId    String
+  modelId     String
+  vectorJson  Json
+  dimensions  Int               @default(1536)
+  createdAt   DateTime          @default(now())
+
+  @@index([projectId, targetKind, targetId])
+  @@map("generation_v2_embeddings")
+}
+
+model GenerationV2Claim {
+  id            String               @id @default(uuid())
+  projectId     String
+  project       GenerationV2Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sectionId     String?
+  section       GenerationV2Section? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  sourceId      String?
+  source        GenerationV2Source?  @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  sourceChunkId String?
+  text          String
+  type          String
+  origin        String
+  polarity      String               @default("supports")
+  confidence    Float                @default(0)
+  status        String               @default("active")
+  canonicalId   String?
+  citationJson  Json?
+  auditTrail    Json?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  evidence GenerationV2Evidence[]
+
+  @@index([projectId, status])
+  @@index([sectionId])
+  @@map("generation_v2_claims")
+}
+
+model GenerationV2Evidence {
+  id          String             @id @default(uuid())
+  claimId     String
+  claim       GenerationV2Claim  @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  chunkId     String?
+  chunk       GenerationV2Chunk? @relation(fields: [chunkId], references: [id], onDelete: SetNull)
+  sourceId    String
+  source      GenerationV2Source @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  excerpt     String
+  matchScore  Float
+  matchMethod String
+  createdAt   DateTime           @default(now())
+
+  @@index([claimId])
+  @@map("generation_v2_evidence")
+}
+
+model GenerationV2Entity {
+  id          String              @id @default(uuid())
+  projectId   String
+  project     GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  label       String
+  entityType  String
+  aliases     String[]            @default([])
+  canonicalId String?
+  status      String              @default("active")
+  externalIds Json?
+  createdAt   DateTime            @default(now())
+
+  @@index([projectId])
+  @@map("generation_v2_entities")
+}
+
+model GenerationV2Concept {
+  id              String              @id @default(uuid())
+  projectId       String
+  project         GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  label           String
+  normalizedLabel String?
+  domain          String?
+  canonicalId     String?
+  parentConceptId String?
+  depth           Int                 @default(0)
+  fromOntology    Boolean             @default(false)
+  createdAt       DateTime            @default(now())
+
+  @@index([projectId])
+  @@map("generation_v2_concepts")
+}
+
+model GenerationV2Relation {
+  id       String              @id @default(uuid())
+  projectId String
+  project  GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fromKind String
+  fromId   String
+  toKind   String
+  toId     String
+  relType  String
+  weight   Float               @default(1)
+  metadata Json?
+  createdAt DateTime           @default(now())
+
+  @@index([projectId])
+  @@map("generation_v2_relations")
+}
+
+model GenerationV2ChapterPlan {
+  id             String              @id @default(uuid())
+  projectId      String
+  project        GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  chapterNum     Int
+  planJson       Json
+  status         String              @default("draft")
+  outlineVersion Int                 @default(1)
+  memoryJson     Json?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  sections GenerationV2Section[]
+
+  @@unique([projectId, chapterNum])
+  @@map("generation_v2_chapter_plans")
+}
+
+model GenerationV2Section {
+  id             String                   @id @default(uuid())
+  projectId      String
+  project        GenerationV2Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  chapterPlanId  String?
+  chapterPlan    GenerationV2ChapterPlan? @relation(fields: [chapterPlanId], references: [id], onDelete: SetNull)
+  kind           String
+  chapterNum     Int?
+  sectionNum     Int?
+  sortOrder      Int                      @default(0)
+  title          String
+  targetWords    Int                      @default(3500)
+  content        String?
+  status         String                   @default("pending")
+  memorySnapshot Json?
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
+
+  claims GenerationV2Claim[]
+
+  @@index([projectId])
+  @@map("generation_v2_sections")
+}
+
+model GenerationV2Figure {
+  id        String              @id @default(uuid())
+  projectId String
+  project   GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind      String
+  caption   String
+  number    Int
+  sectionId String?
+  dataJson  Json?
+  imageKey  String?
+  sortOrder Int                 @default(0)
+  createdAt DateTime            @default(now())
+
+  @@index([projectId])
+  @@map("generation_v2_figures")
+}
+
+model GenerationV2ProjectMemory {
+  id        String              @id @default(uuid())
+  projectId String              @unique
+  project   GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  version   Int                 @default(1)
+  memoryJson Json?
+  updatedAt DateTime            @updatedAt
+
+  @@map("generation_v2_project_memories")
+}
+
+model GenerationV2Experiment {
+  id             String              @id @default(uuid())
+  projectId      String              @unique
+  project        GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  designJson     Json?
+  protocolJson   Json?
+  sampleSpecJson Json?
+  status         String              @default("pending")
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@map("generation_v2_experiments")
+}
+
+model GenerationV2StatisticsRun {
+  id          String              @id @default(uuid())
+  projectId   String
+  project     GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  inputJson   Json?
+  resultsJson Json?
+  tablesJson  Json?
+  chartsJson  Json?
+  createdAt   DateTime            @default(now())
+
+  @@index([projectId])
+  @@map("generation_v2_statistics_runs")
+}
+
+model GenerationV2QualityReport {
+  id              String              @id @default(uuid())
+  projectId       String              @unique
+  project         GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  passed          Boolean             @default(false)
+  ruleVersion     String              @default("2.0.0")
+  reportJson      Json?
+  createdAt       DateTime            @default(now())
+
+  @@map("generation_v2_quality_reports")
+}
+
+model GenerationV2Event {
+  id        String              @id @default(uuid())
+  projectId String
+  project   GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  type      String
+  payload   Json?
+  createdAt DateTime            @default(now())
+
+  @@index([projectId, createdAt])
+  @@map("generation_v2_events")
+}
+
+model GenerationV2Metrics {
+  id            String              @id @default(uuid())
+  projectId     String
+  project       GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  nodeId        String?
+  agentId       String?
+  modelId       String?
+  promptVersion String?
+  tokensIn      Int                 @default(0)
+  tokensOut     Int                 @default(0)
+  latencyMs     Int                 @default(0)
+  retries       Int                 @default(0)
+  costUsd       Float               @default(0)
+  errorText     String?
+  createdAt     DateTime            @default(now())
+
+  @@index([projectId])
+  @@map("generation_v2_metrics")
+}
+
+model GenerationV2Log {
+  id        String              @id @default(uuid())
+  projectId String
+  project   GenerationV2Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  step      String
+  status    String
+  message   String?
+  createdAt DateTime            @default(now())
+
+  @@index([projectId])
+  @@map("generation_v2_logs")
+}
