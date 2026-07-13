@@ -14,7 +14,9 @@ RUN npm install --include=dev --no-audit --no-fund
 # Исходники и сборка
 COPY tsconfig.json ./
 COPY src ./src
-RUN npm run build && npm prune --omit=dev
+RUN npm run build && \
+    cp -r src/services/generation-v2/prompts dist/services/generation-v2/prompts && \
+    npm prune --omit=dev
 
 EXPOSE 4000
 
