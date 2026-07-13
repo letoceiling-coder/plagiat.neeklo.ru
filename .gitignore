@@ -3,7 +3,7 @@ dist/
 build/
 .env
 *.local
-storage/
+/storage/
 storage_test/
 .pgdata_test/
 _audit/
