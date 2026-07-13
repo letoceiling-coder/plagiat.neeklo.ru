@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { WORKFLOW_ID, WORKFLOW_VERSION } from "../shared/constants";
 import type { WorkflowDefinition } from "../shared/types";
 

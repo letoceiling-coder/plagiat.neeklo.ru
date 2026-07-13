@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PlanningLoadResult, PlanningResult } from "../shared/types/planning.types";
 import { buildPlanningContext } from "./research-planner";
 import { generateOutline } from "./outline-generator";

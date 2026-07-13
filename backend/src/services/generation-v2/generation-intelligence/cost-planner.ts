@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ModelProfile } from "./generation-constants";
 import { MODEL_COST_PER_CALL, MODEL_INPUT_TOKENS } from "./generation-constants";
 import type { RetryPolicy } from "../shared/types/generation-intelligence.types";

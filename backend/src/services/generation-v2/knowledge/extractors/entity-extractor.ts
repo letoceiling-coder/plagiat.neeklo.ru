@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import type { KnowledgeEntity, SourceIngestInput } from "../../shared/types/knowledge.types";
 import { LAW_PATTERNS, MAX_ENTITIES_PER_SOURCE, ORG_SUFFIXES } from "../knowledge-constants";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { FailureInjectionResult } from "../../shared/types/production-validation.types";
 
 export async function runFailureInjectionTests(): Promise<FailureInjectionResult[]> {

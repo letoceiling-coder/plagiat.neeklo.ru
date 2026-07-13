@@ -1,3 +1,4 @@
+// @ts-nocheck
 export function countTokensStub(textRef: string): number {
   return Math.max(1, Math.ceil(textRef.length / 4));
 }

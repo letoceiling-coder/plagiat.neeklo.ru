@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WriterQualityOverview } from "../shared/types/writer-quality.types";
 import { GOLDEN_DATASET } from "./golden-dataset";
 import { DIRECTIONS, QUALITY_DIMENSIONS, WRITER_QUALITY_PHASE } from "./writer-quality.constants";

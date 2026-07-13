@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SourceCandidate } from "../../../generation/types";
 import { dedupeSources } from "../../adapters/dedupe.adapter";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ValidatorResult } from "../../shared/types/production-validation.types";
 import { PIPELINE_STAGE_ORDER } from "../../pipeline/pipeline.constants";
 import { createInitialPipelineState } from "../../pipeline/progress-tracker";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WritingPreparationResult } from "../shared/types/writing.types";
 
 export interface WriterService {

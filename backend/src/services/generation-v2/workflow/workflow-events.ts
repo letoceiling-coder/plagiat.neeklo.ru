@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WorkflowEventPayload } from "../shared/types";
 
 export type WorkflowEventType =

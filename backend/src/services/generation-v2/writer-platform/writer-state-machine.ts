@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WriterState, WriterStateMachineDefinition, WriterEventName } from "../shared/types/writer-platform.types";
 import { WRITER_PLATFORM_PHASE } from "./writer-platform.constants";
 

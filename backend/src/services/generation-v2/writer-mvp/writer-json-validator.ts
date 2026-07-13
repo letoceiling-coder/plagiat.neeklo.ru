@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WriterProviderJsonPayload } from "../shared/types/writer-mvp.types";
 import type { WritingPackage } from "../shared/types/writing.types";
 

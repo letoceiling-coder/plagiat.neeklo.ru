@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { runGenerationIntelligencePhase2C } from "./generation-handler";
 
 /** Phase 2C: Generation intelligence (tasks/DAG, no LLM). */

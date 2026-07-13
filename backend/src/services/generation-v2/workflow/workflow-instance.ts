@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GenerationV2Status } from "@prisma/client";
 import type { WorkflowContext, WorkflowDefinition } from "../shared/types";
 

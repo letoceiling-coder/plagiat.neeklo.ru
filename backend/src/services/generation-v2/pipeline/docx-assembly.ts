@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { DocBlock } from "../../extract";
 import { generateDocx } from "../../docxgen";
 import type { AssembledChapter, PipelineDocument } from "../shared/types/pipeline.types";

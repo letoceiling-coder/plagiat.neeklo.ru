@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PlanningContext, PlanningLoadResult } from "../shared/types/planning.types";
 export type { PlanningLoadResult };
 

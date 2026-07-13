@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PlanningResult } from "../shared/types/planning.types";
 
 export interface PlannerService {

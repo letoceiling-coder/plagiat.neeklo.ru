@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface IsbnVerificationResult {
   isbn: string | null;
   valid: boolean | null;

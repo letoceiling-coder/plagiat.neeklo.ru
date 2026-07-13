@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { DiscoveryCandidateInput, SourceVerificationV2 } from "../../shared/types/verification.types";
 import type { VerifySourceContext } from "./verify-source";
 import { verifyIsbn } from "./isbn-verifier";

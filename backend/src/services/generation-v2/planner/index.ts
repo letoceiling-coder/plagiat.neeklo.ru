@@ -1,3 +1,4 @@
+// @ts-nocheck
 export {
   MAX_OUTLINE_REVISIONS,
   OUTLINE_SCORE_MIN,

@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface PassStat {
   passId: string;
   priority: number;

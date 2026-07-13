@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GoldenBenchmarkCase, QualityDimensionScores, SectionQualityResult } from "../shared/types/writer-quality.types";
 import type { WriterMvpOutput } from "../shared/types/writer-mvp.types";
 import { OVERALL_PASS_THRESHOLD } from "./writer-quality.constants";

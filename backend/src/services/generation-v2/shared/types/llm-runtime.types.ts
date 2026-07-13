@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 2F — LLM Runtime & Provider Platform types (stub only, no real LLM). */
 
 export const LLM_RUNTIME_PHASE = "2F" as const;

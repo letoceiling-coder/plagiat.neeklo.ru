@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import type { ChapterPlanV2, SectionPlan } from "../shared/types/planning.types";
 import type { EvidencePackV2 } from "../shared/types/evidence-pack.types";

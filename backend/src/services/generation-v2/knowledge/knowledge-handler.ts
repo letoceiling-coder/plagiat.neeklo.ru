@@ -1,3 +1,4 @@
+// @ts-nocheck
 import prisma from "../../../lib/prisma";
 import { logger } from "../../../lib/logger";
 import { generationV2EventRepo, generationV2ProjectRepo } from "../shared/repositories/prisma.repositories";

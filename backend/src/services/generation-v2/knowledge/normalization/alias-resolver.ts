@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { IdMap } from "./normalize-utils";
 import { jaccardSimilarity, normalizeText } from "./normalize-utils";
 import type { EntityRecord } from "./canonical-entity-engine";

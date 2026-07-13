@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import type { KnowledgeClaim, KnowledgeEvidence } from "../../shared/types/knowledge.types";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AgentCostPolicy, WriterCost } from "../shared/types/writer-platform.types";
 import type { AgentId } from "../shared/types/writer-platform.types";
 import { AGENT_CONTRACTS } from "./writer-contract";

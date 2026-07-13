@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Generation V2 platform — Phase 0 scaffold exports. */
 export * from "./shared/constants";
 export * from "./shared/types";

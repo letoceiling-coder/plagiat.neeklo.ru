@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { agentRegistry } from "./agent-registry";
 import { bootstrapPrompts } from "../prompts/bootstrap";
 

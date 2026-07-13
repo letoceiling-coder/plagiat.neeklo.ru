@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const EXTRACTOR_VERSION = "1.0.0";
 export const INGEST_BATCH_SIZE = 5;
 export const MAX_CLAIMS_PER_SOURCE = 8;

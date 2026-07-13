@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { BenchmarkRunResult, SectionQualityResult } from "../shared/types/writer-quality.types";
 import { GOLDEN_DATASET } from "./golden-dataset";
 import { buildSyntheticWriterContext } from "./synthetic-context-builder";

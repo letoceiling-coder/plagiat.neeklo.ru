@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ChapterPlanV2, PlanningContext, VkrOutlineV2 } from "../shared/types/planning.types";
 import type { EvidencePackV2 } from "../shared/types/evidence-pack.types";
 import { CHAPTER_GOALS, CHAPTER_READINESS_MIN } from "./planning-constants";

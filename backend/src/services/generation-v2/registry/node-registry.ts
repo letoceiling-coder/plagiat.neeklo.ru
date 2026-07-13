@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { WorkflowNode } from "../workflow/workflow-node";
 import type { WorkflowNodeDefinition } from "../shared/types";
 

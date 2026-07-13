@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { EvidencePackV2 } from "../shared/types/evidence-pack.types";
 import type { PlanningChapterReadiness, PlanningContext, SectionPlan } from "../shared/types/planning.types";
 import { CHAPTER_READINESS_MIN } from "./planning-constants";

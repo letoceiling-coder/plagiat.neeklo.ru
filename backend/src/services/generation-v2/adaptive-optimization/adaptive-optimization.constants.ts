@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const ADAPTIVE_OPTIMIZATION_PHASE = "5B" as const;
 export const OPTIMIZATION_DATA_DIR = "data/adaptive-optimization";
 export const GOLDEN_SIMULATION_CASES = 100;

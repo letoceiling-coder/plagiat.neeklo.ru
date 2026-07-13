@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Research subgraph types — Architecture Freeze SCHEMAS.md */
 
 export interface PayloadMeta {

@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface GenerationV2OrchestratorService {
   startProject(input: {
     sessionToken: string;

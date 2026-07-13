@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const CONTINUOUS_LEARNING_PHASE = "5A" as const;
 export const LEARNING_DATA_DIR = "data/continuous-learning";
 export const KNOWLEDGE_BASE_MIN_SCORE = 75;

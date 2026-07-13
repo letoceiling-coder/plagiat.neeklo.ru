@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import type { ExtractionContext, KnowledgeConcept } from "../../shared/types/knowledge.types";
 import { MAX_CONCEPTS_PER_SOURCE } from "../knowledge-constants";

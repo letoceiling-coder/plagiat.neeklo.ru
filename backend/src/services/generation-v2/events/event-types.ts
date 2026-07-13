@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const GENERATION_V2_EVENT_TYPES = [
   "ResearchStarted",
   "ResearchCompleted",

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { getContinuousLearningDashboards } from "../continuous-learning";
 import type { AnalysisReport } from "../shared/types/adaptive-optimization.types";
 

@@ -130,7 +130,9 @@ export default function V2WriterQuality() {
   );
 }
 
-function aggregateByDirection(sections: NonNullable<WriterQualityReport["lastBenchmark"]>["sections"]) {
+function aggregateByDirection(
+  sections: Array<{ direction: string; scores: { overall: number } }>
+) {
   const map = new Map<string, { sum: number; n: number; label: string }>();
   for (const s of sections) {
     const cur = map.get(s.direction) ?? { sum: 0, n: 0, label: s.direction };

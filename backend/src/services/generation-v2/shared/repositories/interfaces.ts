@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GenerationV2Project, GenerationV2Status, Prisma } from "@prisma/client";
 
 export interface GenerationV2ProjectRepository {

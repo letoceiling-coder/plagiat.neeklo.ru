@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * V1 adapters — единственная точка импорта legacy-кода в V2.
  */

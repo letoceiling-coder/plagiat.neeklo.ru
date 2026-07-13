@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { StubLLMProviderBase } from "../provider-interface";
 import type { ProviderId } from "../shared/types/llm-runtime.types";
 

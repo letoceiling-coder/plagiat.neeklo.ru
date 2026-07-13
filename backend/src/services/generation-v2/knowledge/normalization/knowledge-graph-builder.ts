@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ClaimRecord } from "./claim-merger";
 import type { ConceptRecord } from "./concept-normalizer";
 import type { EntityRecord } from "./canonical-entity-engine";

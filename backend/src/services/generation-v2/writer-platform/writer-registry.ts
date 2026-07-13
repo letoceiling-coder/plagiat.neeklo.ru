@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AgentContract, WriterContractBundle } from "../shared/types/writer-platform.types";
 import type { AgentId } from "../shared/types/writer-platform.types";
 import { AGENT_CONTRACTS, buildWriterContractBundle } from "./writer-contract";

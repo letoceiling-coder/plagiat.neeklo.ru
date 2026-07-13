@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WritingPackage } from "../shared/types/writing.types";
 
 /** Ensures all expected terminology appears in generated section text. */

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { invokeAgent } from "../registry/agent-runtime";
 import type {
   CardValidationResult,

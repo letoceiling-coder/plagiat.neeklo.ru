@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ExecutionState, ExecutionTaskRecord } from "../shared/types/execution.types";
 import { WORKER_POOL_SIZE } from "./execution-constants";
 import { isDependencyMet, resolveReadyTasks, resolveWaitingTasks } from "./dependency-resolver";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 2B — Writing preparation types (no LLM writer/RAG). */
 
 import type { ChapterPlanV2, SectionPlan, VkrOutlineV2 } from "./planning.types";

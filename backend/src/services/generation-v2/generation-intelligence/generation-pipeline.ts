@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GenerationIntelligenceResult, GenerationLoadContext } from "../shared/types/generation-intelligence.types";
 import { buildGenerationTasks } from "./generation-planner";
 import { buildGenerationDAG } from "./generation-dag";

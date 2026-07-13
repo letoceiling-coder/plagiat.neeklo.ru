@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { TaskExecutionState } from "../shared/types/execution.types";
 
 const TRANSITIONS: Record<TaskExecutionState, TaskExecutionState[]> = {

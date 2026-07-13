@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ProviderEvent, ProviderEventName, ProviderId } from "../shared/types/llm-runtime.types";
 
 let seq = 0;

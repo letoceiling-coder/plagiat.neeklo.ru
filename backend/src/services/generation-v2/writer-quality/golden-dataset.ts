@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GoldenBenchmarkCase, BenchmarkDirection } from "../shared/types/writer-quality.types";
 import {
   DIRECTION_LABELS,

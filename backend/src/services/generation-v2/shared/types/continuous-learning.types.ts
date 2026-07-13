@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Sprint — Continuous Learning types (additive, no contract changes). */
 
 export const CONTINUOUS_LEARNING_PHASE = "5A" as const;

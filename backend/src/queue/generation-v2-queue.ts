@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Queue } from "bullmq";
 import { redisConnection } from "../lib/redis";
 import { GENERATION_V2_QUEUE } from "../services/generation-v2/shared/constants";

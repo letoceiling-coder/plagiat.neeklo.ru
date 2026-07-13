@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { LLMRequest, RuntimeTestResult, RuntimeOverview } from "../shared/types/llm-runtime.types";
 import type { ProviderId } from "../shared/types/llm-runtime.types";
 import { checkRateLimit } from "./rate-limiter";

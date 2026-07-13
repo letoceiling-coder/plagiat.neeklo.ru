@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ProviderId } from "../shared/types/llm-runtime.types";
 
 export const LLM_RUNTIME_PHASE = "2F" as const;

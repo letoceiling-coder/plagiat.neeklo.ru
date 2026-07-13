@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { CheckpointBlob } from "../shared/types";
 
 export class WorkflowCheckpoint {

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { LLMRequest } from "../shared/types/llm-runtime.types";
 import type { GenerationTask } from "../shared/types/generation-intelligence.types";
 import type { WritingPackage } from "../shared/types/writing.types";

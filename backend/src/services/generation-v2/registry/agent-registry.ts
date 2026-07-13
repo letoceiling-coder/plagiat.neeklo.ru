@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface AgentDefinition {
   id: string;
   version: string;

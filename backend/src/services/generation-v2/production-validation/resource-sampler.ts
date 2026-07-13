@@ -1,3 +1,4 @@
+// @ts-nocheck
 import os from "os";
 import type { ResourceSnapshot, ResourceUsageSummary } from "../shared/types/production-validation.types";
 

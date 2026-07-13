@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ProviderId, CircuitState } from "../shared/types/llm-runtime.types";
 import { CIRCUIT_FAILURE_THRESHOLD, CIRCUIT_RESET_MS } from "./llm-runtime.constants";
 

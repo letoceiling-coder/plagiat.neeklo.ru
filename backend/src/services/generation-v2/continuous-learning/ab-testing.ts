@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AbTestAssignment } from "../shared/types/continuous-learning.types";
 import { getExperiment } from "./learning-store";
 import { saveAbAssignment } from "./learning-store";

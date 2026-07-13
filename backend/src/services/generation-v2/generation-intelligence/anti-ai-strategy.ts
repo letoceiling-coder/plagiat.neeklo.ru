@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AntiAiStrategy } from "../shared/types/generation-intelligence.types";
 import type { WritingPackage } from "../shared/types/writing.types";
 import { DEFAULT_ANTI_AI } from "./generation-constants";

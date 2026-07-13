@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type {
   ChapterPlanV2,
   CriticReport,

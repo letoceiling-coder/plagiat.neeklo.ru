@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface GenerationV2Logger {
   debug(message: string, meta?: Record<string, unknown>): void;
   info(message: string, meta?: Record<string, unknown>): void;

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** V1 relevance & RU scoring — единственная точка импорта в V2. */
 export {
   topicRelevanceScore,

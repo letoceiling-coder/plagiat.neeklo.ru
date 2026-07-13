@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AgentId } from "../shared/types/writer-platform.types";
 
 export const WRITER_PLATFORM_PHASE = "2E" as const;

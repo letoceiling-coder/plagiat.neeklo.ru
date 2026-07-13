@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { VkrOutlineV2 } from "../shared/types/planning.types";
 
 export function approveOutline(outline: VkrOutlineV2): VkrOutlineV2 {

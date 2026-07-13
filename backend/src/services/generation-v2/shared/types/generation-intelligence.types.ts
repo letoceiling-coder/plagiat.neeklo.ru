@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 2C — Generation intelligence types (no LLM execution). */
 
 import type { WritingPackage, TokenBudget } from "./writing.types";

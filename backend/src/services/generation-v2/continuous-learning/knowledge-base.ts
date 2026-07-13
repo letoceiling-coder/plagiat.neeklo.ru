@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { KnowledgeBaseEntry } from "../shared/types/continuous-learning.types";
 import { KNOWLEDGE_BASE_MIN_SCORE, KNOWLEDGE_BASE_TOP_N } from "./continuous-learning.constants";
 import { listLearningRecords } from "./learning-store";

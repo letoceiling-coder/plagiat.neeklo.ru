@@ -36,7 +36,7 @@ export async function buildPreviewHtml(projectId: string): Promise<string> {
     where: { projectId },
     orderBy: { sortOrder: "asc" },
   });
-  const outline = project.outlineJson as VkrOutline | null;
+  const outline = project.outlineJson as unknown as VkrOutline | null;
 
   let tableNum = 0;
   let chartNum = 0;

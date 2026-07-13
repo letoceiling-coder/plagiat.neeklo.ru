@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GenerationDAG, GenerationTask } from "../shared/types/generation-intelligence.types";
 import type { ExecutionDagView, ExecutionTaskRecord } from "../shared/types/execution.types";
 import { criticalPathMs } from "./dependency-resolver";

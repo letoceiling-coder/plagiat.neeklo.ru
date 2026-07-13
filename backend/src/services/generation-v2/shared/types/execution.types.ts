@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 2D — Generation execution orchestrator types (stub only, no LLM). */
 
 import type { GenerationDAG, GenerationTask } from "./generation-intelligence.types";

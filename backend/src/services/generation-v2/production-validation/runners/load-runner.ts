@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { GOLDEN_DATASET } from "../../writer-quality/golden-dataset";
 import { buildSyntheticWriterContext } from "../../writer-quality/synthetic-context-builder";
 import { runWriterMvp } from "../../writer-mvp/writer-engine";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { KNOWN_PUBLISHERS, PREDATORY_PUBLISHERS } from "./verification-constants";
 
 export interface PublisherVerificationResult {

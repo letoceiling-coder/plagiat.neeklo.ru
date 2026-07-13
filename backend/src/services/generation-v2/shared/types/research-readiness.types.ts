@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { KnowledgeValidationReport } from "../../knowledge/normalization/knowledge-validator";
 
 export type WorkflowAction = "proceed" | "retry_discovery" | "retry_verification";

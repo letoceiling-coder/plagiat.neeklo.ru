@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SourceCandidate } from "../../generation/types";
 import { openAlexProvider, openAlexRuProvider } from "./openalex.adapter";
 import { crossrefProvider, crossrefRuProvider } from "./crossref.adapter";

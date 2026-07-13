@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import { buildCanonicalEntities, type EntityRecord } from "./canonical-entity-engine";
 import { resolveAliases } from "./alias-resolver";

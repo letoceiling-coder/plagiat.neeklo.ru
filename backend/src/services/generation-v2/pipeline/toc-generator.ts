@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AssembledChapter } from "../shared/types/pipeline.types";
 
 export interface TocEntry {

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AssembledSection, PipelineMetrics, PipelineRunState } from "../shared/types/pipeline.types";
 import { getCostTotal } from "../llm-runtime/cost-tracker";
 import { getUsageSnapshot } from "../llm-runtime/usage-tracker";

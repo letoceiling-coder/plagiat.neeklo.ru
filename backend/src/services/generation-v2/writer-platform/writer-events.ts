@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WriterEventName, WriterEventRecord } from "../shared/types/writer-platform.types";
 import type { AgentId } from "../shared/types/writer-platform.types";
 

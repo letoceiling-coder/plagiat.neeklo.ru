@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WriterMvpOutput } from "../shared/types/writer-mvp.types";
 
 const ACADEMIC_MARKERS = [

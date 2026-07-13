@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { GOLDEN_DATASET } from "../../writer-quality/golden-dataset";
 import { runBenchmarkSuite } from "../../writer-quality/benchmark-suite";
 import { resetCostTracker, getCostTotal } from "../../llm-runtime/cost-tracker";

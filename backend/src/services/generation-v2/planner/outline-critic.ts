@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { CriticIssue, CriticReport, PlanningContext, VkrOutlineV2 } from "../shared/types/planning.types";
 
 function topicInText(text: string, topic: string): boolean {

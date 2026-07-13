@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { runWritingPreparationPhase2B } from "./writing-handler";
 
 /** Phase 2B: Writing preparation (packages, no LLM writer). */

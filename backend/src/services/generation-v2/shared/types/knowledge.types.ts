@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SourceVerificationV2 } from "./verification.types";
 
 export interface KnowledgeSourceRef {

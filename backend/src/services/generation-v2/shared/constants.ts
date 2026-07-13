@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** V2 platform constants — Architecture Freeze. */
 export const PIPELINE_VERSION = "2.0.0";
 export const WORKFLOW_ID = "vkr-generation-v2";

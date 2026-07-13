@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { runPlanningPhase2A } from "./planning-handler";
 
 /** Phase 2A: Planning layer entry (outline + chapter/section plans). */

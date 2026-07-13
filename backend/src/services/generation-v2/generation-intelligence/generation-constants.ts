@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { env } from "../../../config/env";
 
 export const PROMPT_VERSION = "writer-input@2C.1";

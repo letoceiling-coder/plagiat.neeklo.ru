@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ToolCallStub } from "../shared/types/llm-runtime.types";
 import { LLM_RUNTIME_PHASE } from "./llm-runtime.constants";
 

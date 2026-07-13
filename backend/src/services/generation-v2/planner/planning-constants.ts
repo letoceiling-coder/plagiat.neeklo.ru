@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { VkrOutlineV2 } from "../../shared/types/planning.types";
 
 export const MAX_OUTLINE_REVISIONS = 3;

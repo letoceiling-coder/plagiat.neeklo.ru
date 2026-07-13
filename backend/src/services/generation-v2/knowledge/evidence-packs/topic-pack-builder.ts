@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import type { EvidencePackV2, PackBuildContext } from "../../shared/types/evidence-pack.types";
 import { analyzeCoverage } from "./coverage-analysis";

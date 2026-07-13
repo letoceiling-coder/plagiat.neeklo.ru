@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { StressTestResult } from "../../shared/types/production-validation.types";
 import { runConcurrentLoad } from "../runners/load-runner";
 

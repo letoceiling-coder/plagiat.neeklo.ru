@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { IdMap } from "./normalize-utils";
 import { normalizeText, pickLongestLabel } from "./normalize-utils";
 

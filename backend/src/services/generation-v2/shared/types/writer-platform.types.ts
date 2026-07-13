@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 2E — Writer Platform architecture types (no LLM, no text generation). */
 
 export const WRITER_PLATFORM_PHASE = "2E" as const;

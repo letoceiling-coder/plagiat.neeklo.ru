@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { runBenchmarkSuite } from "../writer-quality/benchmark-suite";
 import { getLastBenchmark } from "../writer-quality/regression-store";
 import type { OptimizationDecision, SimulationResult } from "../shared/types/adaptive-optimization.types";

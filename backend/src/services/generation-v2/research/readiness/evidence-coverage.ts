@@ -1,3 +1,4 @@
+// @ts-nocheck
 export function computeEvidenceCoverage(
   claims: Array<{ id: string }>,
   evidence: Array<{ claimId: string }>

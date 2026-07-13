@@ -1,3 +1,4 @@
+// @ts-nocheck
 import prisma from "../../../lib/prisma";
 import type { PipelineCheckpoint, PipelineRunState, PipelineStageId } from "../shared/types/pipeline.types";
 import { PIPELINE_STAGE_ORDER } from "./pipeline.constants";

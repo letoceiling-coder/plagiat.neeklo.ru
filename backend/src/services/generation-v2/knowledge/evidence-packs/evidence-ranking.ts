@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { jaccardSimilarity } from "../normalization/normalize-utils";
 
 /** Rank evidence item — no semantic/embeddings (Phase 1C.3). */

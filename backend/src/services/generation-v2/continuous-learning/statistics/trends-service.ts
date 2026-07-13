@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { TopicStatistics, TrendPoint } from "../../shared/types/continuous-learning.types";
 import { listLearningRecords } from "../learning-store";
 

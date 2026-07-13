@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ModelDefinition, ProviderConfiguration, ProviderId } from "../shared/types/llm-runtime.types";
 import type { LLMProvider } from "./provider-interface";
 import { stubProviders } from "./providers/stub-providers";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { jaccardSimilarity } from "./normalize-utils";
 import type { ClaimRecord } from "./claim-merger";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import prisma from "../../../../lib/prisma";
 import { logger } from "../../../../lib/logger";

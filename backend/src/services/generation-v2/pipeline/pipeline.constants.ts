@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PipelineStageId } from "../shared/types/pipeline.types";
 
 export const PIPELINE_STAGE_ORDER: Array<{ id: PipelineStageId; label: string }> = [

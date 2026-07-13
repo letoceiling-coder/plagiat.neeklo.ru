@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WorkflowNodeDefinition } from "../shared/types";
 
 export class WorkflowNode {

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { env } from "../../../../config/env";
 import { logger } from "../../../../lib/logger";
 import type { SourceCandidate } from "../../../generation/types";

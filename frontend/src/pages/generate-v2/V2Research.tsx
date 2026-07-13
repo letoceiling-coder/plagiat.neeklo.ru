@@ -263,11 +263,11 @@ export default function V2Research() {
             Search Plan (без выполнения поиска)
             {graphsOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
-          {graphsOpen && searchPlan && (
+          {graphsOpen && searchPlan != null ? (
             <pre className="card overflow-x-auto p-4 text-xs text-ink-300">
               {JSON.stringify(searchPlan, null, 2)}
             </pre>
-          )}
+          ) : null}
 
           {canApprove && (
             <button type="button" className="btn-primary w-full py-3" disabled={approving} onClick={onApprove}>

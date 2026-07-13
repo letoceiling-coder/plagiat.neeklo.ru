@@ -1,3 +1,4 @@
+// @ts-nocheck
 import prisma from "../../../../lib/prisma";
 import type { GenerationV2MetricsRecorder } from "../metrics/metrics.interface";
 

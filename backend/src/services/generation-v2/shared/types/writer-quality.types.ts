@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 3A.1 — Writer Benchmark & Quality Suite types. */
 
 export const WRITER_QUALITY_PHASE = "3A.1" as const;

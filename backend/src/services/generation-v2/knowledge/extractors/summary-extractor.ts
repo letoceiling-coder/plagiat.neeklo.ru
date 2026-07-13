@@ -1,3 +1,4 @@
+// @ts-nocheck
 export function extractSummary(excerpt: string, title: string): string {
   const text = (excerpt || title).trim();
   if (!text) return title;

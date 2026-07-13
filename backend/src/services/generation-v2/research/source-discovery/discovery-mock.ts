@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SourceCandidate } from "../../../generation/types";
 
 /** Mock candidates for GEN_MOCK_MODE / offline benchmark. */

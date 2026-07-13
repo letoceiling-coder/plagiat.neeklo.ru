@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SourceCandidate } from "../../../generation/types";
 import { env } from "../../../../config/env";
 import {

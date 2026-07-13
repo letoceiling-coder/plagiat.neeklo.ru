@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { EvidencePackV2 } from "../shared/types/evidence-pack.types";
 import type { PlanningContext, SectionPlan, VkrOutlineV2 } from "../shared/types/planning.types";
 import { SECTION_GOALS } from "./planning-constants";

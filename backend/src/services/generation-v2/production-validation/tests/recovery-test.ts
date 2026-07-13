@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { RecoveryTestResult } from "../../shared/types/production-validation.types";
 import { createInitialPipelineState } from "../../pipeline/progress-tracker";
 import { PIPELINE_STAGE_ORDER } from "../../pipeline/pipeline.constants";

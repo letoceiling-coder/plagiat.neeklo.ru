@@ -336,7 +336,7 @@ export async function buildSynergyDocx(projectId: string): Promise<Buffer> {
     where: { projectId },
     orderBy: { sortOrder: "asc" },
   });
-  const outline = project.outlineJson as VkrOutline | null;
+  const outline = project.outlineJson as unknown as VkrOutline | null;
 
   const children: (Paragraph | Table)[] = [
     ...titlePage(project.topic),

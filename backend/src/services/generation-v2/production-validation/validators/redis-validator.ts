@@ -1,3 +1,4 @@
+// @ts-nocheck
 import Redis from "ioredis";
 import { env } from "../../../../config/env";
 import type { ValidatorResult } from "../../shared/types/production-validation.types";

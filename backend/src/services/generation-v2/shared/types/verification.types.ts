@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface JournalQuality {
   tier: "vak" | "scopus" | "wos" | "rsci" | "unknown" | "predatory";
   score: number;

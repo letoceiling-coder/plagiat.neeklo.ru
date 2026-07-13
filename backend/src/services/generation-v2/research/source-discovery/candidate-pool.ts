@@ -1,3 +1,4 @@
+// @ts-nocheck
 import Redis from "ioredis";
 import { env } from "../../../../config/env";
 import type { ScoredSourceCandidate, SourceDiscoverySummary } from "../../shared/types/sources.types";

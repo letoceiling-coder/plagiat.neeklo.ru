@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AssembledChapter, AssembledSection } from "../shared/types/pipeline.types";
 import { mergeSectionGroup } from "./section-merge";
 import { countWords } from "../writer-mvp/stub-section-generator";

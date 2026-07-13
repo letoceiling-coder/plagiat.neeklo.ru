@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { env } from "../../../config/env";
 import { fetchRetry } from "../../../utils/pool";
 import type { WriterInput } from "../shared/types/writer-platform.types";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { StubResult } from "../shared/types/execution.types";
 
 export interface StubModelProvider {

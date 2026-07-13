@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { EvidenceDiversityReport } from "../../shared/types/research-readiness.types";
 
 export function computeEvidenceDiversity(

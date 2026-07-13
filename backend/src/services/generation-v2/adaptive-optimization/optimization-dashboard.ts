@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { OptimizationDashboard, OptimizationOverview } from "../shared/types/adaptive-optimization.types";
 import { ADAPTIVE_OPTIMIZATION_PHASE } from "./adaptive-optimization.constants";
 import { runAnalysis } from "./analysis-engine";

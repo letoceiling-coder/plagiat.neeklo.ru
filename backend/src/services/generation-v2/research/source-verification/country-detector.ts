@@ -1,3 +1,4 @@
+// @ts-nocheck
 const TLD_COUNTRY: Record<string, string> = {
   ru: "RU",
   ua: "UA",

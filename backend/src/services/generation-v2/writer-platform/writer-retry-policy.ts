@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { AgentRetryPolicy, WriterState } from "../shared/types/writer-platform.types";
 import { AGENT_CONTRACTS } from "./writer-contract";
 

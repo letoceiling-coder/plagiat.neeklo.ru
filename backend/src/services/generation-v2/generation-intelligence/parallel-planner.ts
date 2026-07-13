@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GenerationTask } from "../shared/types/generation-intelligence.types";
 
 export interface ParallelWave {

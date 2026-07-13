@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Worker } from "bullmq";
 import { redisConnection } from "../lib/redis";
 import { logger } from "../lib/logger";

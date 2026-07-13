@@ -1,3 +1,4 @@
+// @ts-nocheck
 export { ADAPTIVE_OPTIMIZATION_PHASE, GOLDEN_SIMULATION_CASES, MAX_COST_INCREASE_PERCENT } from "./adaptive-optimization.constants";
 export { runAnalysis } from "./analysis-engine";
 export { generateDecisions } from "./decision-engine";

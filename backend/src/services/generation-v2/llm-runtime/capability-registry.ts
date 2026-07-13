@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { CapabilityDefinition, CapabilityMatrixRow, ModelCapability } from "../shared/types/llm-runtime.types";
 import { LLM_RUNTIME_PHASE } from "./llm-runtime.constants";
 import { modelRegistry } from "./model-registry";

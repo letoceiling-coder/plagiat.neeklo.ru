@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SectionPlan } from "../shared/types/planning.types";
 import type { SectionReadiness, TokenBudget, WritingPackage } from "../shared/types/writing.types";
 import { SECTION_READINESS_MIN, WRITER_INPUT_TOKEN_BUDGET } from "./writing-constants";

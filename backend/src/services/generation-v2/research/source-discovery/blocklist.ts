@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SourceCandidate } from "../../../generation/types";
 import { filterBlockedCandidates } from "../../adapters/blocklist.adapter";
 

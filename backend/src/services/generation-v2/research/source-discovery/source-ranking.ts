@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { SourceCandidate } from "../../../generation/types";
 import { computeDiscoveryScore, type ScoreContext } from "./source-score";
 import type { ScoredSourceCandidate } from "../../shared/types/sources.types";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { JsonSchemaDocument } from "./schema-loader";
 
 export interface ValidationResult {

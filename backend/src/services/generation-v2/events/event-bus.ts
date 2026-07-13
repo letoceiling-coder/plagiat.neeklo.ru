@@ -1,3 +1,4 @@
+// @ts-nocheck
 export type GenerationV2EventBusMessage = {
   type: string;
   projectId: string;

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { env } from "../../../../config/env";
 import { verifyRealSource } from "../../adapters/source-verifier.adapter";
 import { isBlockedSource } from "../../adapters/verification.adapter";

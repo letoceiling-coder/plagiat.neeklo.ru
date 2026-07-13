@@ -62,7 +62,7 @@ export default function V2PipelineMonitor() {
       <PageHeader
         title="Pipeline Monitor"
         subtitle={pipeline?.topic ?? "End-to-End Generation (Phase 4A)"}
-        actions={
+        action={
           docUrl ? (
             <a
               href={docUrl}

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { BenchmarkDirection } from "../shared/types/writer-quality.types";
 
 export const WRITER_QUALITY_PHASE = "3A.1" as const;

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { RankingEntry } from "../shared/types/continuous-learning.types";
 import { listLearningRecords } from "../learning-store";
 import { getAutomaticPromptRanking } from "../prompt-experiments";

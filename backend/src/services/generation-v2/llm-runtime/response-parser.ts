@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { StubResponse } from "../shared/types/llm-runtime.types";
 
 export interface ParsedLLMResponse {

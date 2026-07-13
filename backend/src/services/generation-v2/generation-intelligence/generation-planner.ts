@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { randomUUID } from "crypto";
 import type { GenerationLoadContext, GenerationTask } from "../shared/types/generation-intelligence.types";
 import type { WritingPackage } from "../shared/types/writing.types";

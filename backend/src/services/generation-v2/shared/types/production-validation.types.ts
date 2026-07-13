@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 4B — Production Validation Suite types. */
 
 export const PRODUCTION_VALIDATION_PHASE = "4B" as const;

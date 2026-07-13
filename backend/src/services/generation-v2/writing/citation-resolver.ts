@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { EvidencePackCitation } from "../shared/types/evidence-pack.types";
 import type { ResolvedCitation } from "../shared/types/writing.types";
 

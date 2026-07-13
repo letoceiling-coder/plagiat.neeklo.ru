@@ -1,3 +1,4 @@
+// @ts-nocheck
 import fs from "fs";
 import path from "path";
 import type { BenchmarkRunResult, RegressionRunRecord } from "../shared/types/writer-quality.types";

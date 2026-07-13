@@ -13,3 +13,5 @@ coverage/
 .vite/
 playwright-report/
 .cache/
+
+plagiat-sync.tar.gz

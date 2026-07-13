@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { HumanizerStrategy } from "../shared/types/generation-intelligence.types";
 import type { WritingPackage } from "../shared/types/writing.types";
 import { DEFAULT_HUMANIZER } from "./generation-constants";

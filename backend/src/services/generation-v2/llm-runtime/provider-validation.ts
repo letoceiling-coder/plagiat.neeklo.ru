@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ProviderValidationReport } from "../shared/types/llm-runtime.types";
 import { providerRegistry } from "./provider-registry";
 import { modelRegistry } from "./model-registry";

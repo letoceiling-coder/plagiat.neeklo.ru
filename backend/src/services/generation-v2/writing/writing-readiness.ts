@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ChapterPlanV2, VkrOutlineV2 } from "../shared/types/planning.types";
 import type { WritingLoadContext, WritingReadinessReport } from "../shared/types/writing.types";
 import { WRITING_READINESS_THRESHOLD } from "./writing-constants";

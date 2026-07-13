@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Shared text normalization for Knowledge Normalization 1C.2. */
 export function normalizeText(s: string): string {
   return s

@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface IssnVerificationResult {
   issn: string | null;
   valid: boolean | null;

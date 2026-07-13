@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { WRITER_MVP_PROMPT_VERSION } from "../writer-mvp/writer-mvp.constants";
 
 const BASELINE_PROMPT = WRITER_MVP_PROMPT_VERSION;

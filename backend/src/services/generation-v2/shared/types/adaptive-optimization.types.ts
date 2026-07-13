@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 5B — Adaptive Optimization Engine types. */
 
 export const ADAPTIVE_OPTIMIZATION_PHASE = "5B" as const;

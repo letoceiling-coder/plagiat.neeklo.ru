@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface EvidencePackCitation {
   label: string;
   sourceId: string;

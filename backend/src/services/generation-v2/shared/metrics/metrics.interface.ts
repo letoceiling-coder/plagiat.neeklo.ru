@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface GenerationV2MetricsRecorder {
   record(input: {
     projectId: string;

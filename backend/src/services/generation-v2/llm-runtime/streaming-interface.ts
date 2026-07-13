@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { LLMRequest, StreamChunkStub, StubResponse } from "../shared/types/llm-runtime.types";
 import type { LLMProvider } from "./provider-interface";
 

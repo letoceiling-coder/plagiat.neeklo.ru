@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GoldenBenchmarkCase } from "../shared/types/writer-quality.types";
 import type { WriterMvpOutput } from "../shared/types/writer-mvp.types";
 

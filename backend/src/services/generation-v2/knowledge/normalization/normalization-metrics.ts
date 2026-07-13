@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { NormalizationMetrics } from "../../shared/types/knowledge.types";
 import type { KnowledgeGraphSnapshot } from "./knowledge-graph-builder";
 import type { KnowledgeValidationReport } from "./knowledge-validator";

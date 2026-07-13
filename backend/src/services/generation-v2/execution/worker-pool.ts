@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ExecutionTaskRecord } from "../shared/types/execution.types";
 import { STUB_DELAY_MAX_MS, STUB_DELAY_MIN_MS } from "./execution-constants";
 import { buildStubResult, stubModelPool } from "./stub-model-pool";

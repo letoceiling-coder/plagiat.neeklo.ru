@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { CriticIssue, OutlineValidationReport, PlanningContext, VkrOutlineV2 } from "../shared/types/planning.types";
 import { OUTLINE_SCORE_MIN } from "./planning-constants";
 

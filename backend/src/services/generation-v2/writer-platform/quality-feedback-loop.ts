@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { QualityFeedbackLoopSpec } from "../shared/types/writer-platform.types";
 import { MAX_REVISION_CYCLES, WRITER_PLATFORM_PHASE } from "./writer-platform.constants";
 

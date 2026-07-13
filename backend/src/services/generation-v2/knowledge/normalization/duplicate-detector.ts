@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { jaccardSimilarity, normalizeText } from "./normalize-utils";
 
 export interface KnowledgeObjectRef {

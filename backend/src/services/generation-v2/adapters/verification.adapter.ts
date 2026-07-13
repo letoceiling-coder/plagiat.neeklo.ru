@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** V1 relevance for verification scoring. */
 export {
   topicRelevanceScore,

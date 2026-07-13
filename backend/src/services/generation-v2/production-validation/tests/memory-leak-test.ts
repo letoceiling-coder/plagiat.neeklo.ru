@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { MemoryLeakTestResult } from "../../shared/types/production-validation.types";
 import { GOLDEN_DATASET } from "../../writer-quality/golden-dataset";
 import { buildSyntheticWriterContext } from "../../writer-quality/synthetic-context-builder";

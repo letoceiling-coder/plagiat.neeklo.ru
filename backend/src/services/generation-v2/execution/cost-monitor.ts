@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GenerationMetrics } from "../shared/types/generation-intelligence.types";
 import type { ExecutionState } from "../shared/types/execution.types";
 

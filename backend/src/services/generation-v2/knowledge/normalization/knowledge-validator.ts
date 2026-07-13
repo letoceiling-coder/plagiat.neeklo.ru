@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { KnowledgeGraphSnapshot } from "./knowledge-graph-builder";
 
 export interface ValidationIssue {

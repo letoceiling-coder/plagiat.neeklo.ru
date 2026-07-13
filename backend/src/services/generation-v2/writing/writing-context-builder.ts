@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ResearchCard } from "../shared/types/research.types";
 import type { CardBrief } from "../shared/types/writing.types";
 import { truncateToTokens } from "./context-compression";

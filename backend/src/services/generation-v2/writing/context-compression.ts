@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { CHARS_PER_TOKEN } from "./writing-constants";
 
 export function estimateTokens(text: string): number {

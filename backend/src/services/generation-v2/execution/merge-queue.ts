@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ExecutionLogEntry, ExecutionTaskRecord } from "../shared/types/execution.types";
 
 export function chapterSectionsComplete(

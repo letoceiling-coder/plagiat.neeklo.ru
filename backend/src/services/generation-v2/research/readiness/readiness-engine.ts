@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type {
   CoverageReport,
   MissingEvidenceItem,

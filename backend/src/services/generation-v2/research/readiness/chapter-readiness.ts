@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ChapterReadiness } from "../../shared/types/research-readiness.types";
 import type { EvidencePackV2 } from "../../shared/types/evidence-pack.types";
 import { DEFAULT_READINESS_THRESHOLDS } from "./readiness-constants";

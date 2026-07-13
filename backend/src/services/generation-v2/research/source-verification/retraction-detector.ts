@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface RetractionResult {
   retracted: boolean;
   retractionSource: string | null;

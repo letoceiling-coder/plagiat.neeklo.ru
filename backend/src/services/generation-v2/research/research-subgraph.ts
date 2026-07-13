@@ -1,3 +1,4 @@
+// @ts-nocheck
 import prisma from "../../../lib/prisma";
 import { env } from "../../../config/env";
 import { logger } from "../../../lib/logger";

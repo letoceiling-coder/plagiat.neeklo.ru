@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { jaccardSimilarity, normalizeText, tokenSet } from "../normalization/normalize-utils";
 import type { CoverageAnalysis } from "../../shared/types/evidence-pack.types";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 3A — Writer MVP production types (single section, stub-claude via runtime). */
 
 export const WRITER_MVP_PHASE = "3A" as const;

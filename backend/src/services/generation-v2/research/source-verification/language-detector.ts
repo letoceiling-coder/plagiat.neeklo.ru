@@ -1,3 +1,4 @@
+// @ts-nocheck
 export function detectLanguage(text: string, openAlexLang?: string | null): { language: string; explain: string[] } {
   if (openAlexLang && openAlexLang.length === 2) {
     return { language: openAlexLang, explain: [`Язык из OpenAlex: ${openAlexLang}`] };

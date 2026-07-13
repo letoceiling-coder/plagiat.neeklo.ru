@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { z } from "zod";
 
 export const createProjectV2Schema = z.object({

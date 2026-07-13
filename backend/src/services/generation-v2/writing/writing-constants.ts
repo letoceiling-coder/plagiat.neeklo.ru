@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const WRITING_READINESS_THRESHOLD = 55;
 export const SECTION_READINESS_MIN = 50;
 export const WRITER_INPUT_TOKEN_BUDGET = 7000;

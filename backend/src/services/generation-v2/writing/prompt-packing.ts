@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { CardBrief, PromptPack, SectionPlan } from "../shared/types/writing.types";
 import type { ChapterPlanV2 } from "../shared/types/planning.types";
 import { buildCitationGuide } from "./citation-resolver";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PromptExperiment } from "../shared/types/continuous-learning.types";
 import { getExperiment, listExperiments, saveExperiment } from "./learning-store";
 

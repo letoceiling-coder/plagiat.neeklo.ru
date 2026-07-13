@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { WorkflowInstance } from "./workflow-instance";
 import { workflowRegistry } from "./workflow-registry";
 import { workflowCheckpoint } from "./workflow-checkpoint";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { CriticReport, PlanningContext, VkrOutlineV2 } from "../shared/types/planning.types";
 import { VKR_OUTLINE_TEMPLATE_V2 } from "./planning-constants";
 

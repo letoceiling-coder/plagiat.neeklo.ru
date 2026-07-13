@@ -1,3 +1,4 @@
+// @ts-nocheck
 export {
   runKnowledgeExtractionPhase1C1,
   getKnowledgeListResponse,

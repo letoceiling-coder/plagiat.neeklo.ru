@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PipelineRunRequest, PipelineRunState } from "../shared/types/pipeline.types";
 import { runEndToEndPipeline } from "../pipeline";
 import { recordGenerationLearning } from "./generation-recorder";

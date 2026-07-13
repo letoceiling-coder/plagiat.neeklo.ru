@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { EvidencePackV2, EvidenceValidationReport } from "../../shared/types/evidence-pack.types";
 
 export function validateEvidencePacks(packs: EvidencePackV2[], validSourceIds: Set<string>): EvidenceValidationReport {

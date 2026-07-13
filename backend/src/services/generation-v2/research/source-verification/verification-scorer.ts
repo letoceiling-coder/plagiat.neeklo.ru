@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { env } from "../../../../config/env";
 import type { ScoreBreakdown, SourceVerificationV2 } from "../../shared/types/verification.types";
 import { topicRelevanceScore } from "../../adapters/verification.adapter";

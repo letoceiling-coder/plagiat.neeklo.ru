@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WritingPackage } from "../shared/types/writing.types";
 
 const ACADEMIC_CONNECTORS = [

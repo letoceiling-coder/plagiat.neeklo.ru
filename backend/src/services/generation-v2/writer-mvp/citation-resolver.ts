@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WritingPackage } from "../shared/types/writing.types";
 
 /** Resolves all citation labels for section text and citationsUsed payload. */

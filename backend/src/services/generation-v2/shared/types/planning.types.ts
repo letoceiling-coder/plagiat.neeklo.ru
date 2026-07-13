@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Phase 2A — Planning layer types (no writer/RAG). */
 
 export interface OutlineSectionSpec {

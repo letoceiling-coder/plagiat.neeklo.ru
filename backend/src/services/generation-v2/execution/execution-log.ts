@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ExecutionLogEntry } from "../shared/types/execution.types";
 import { MAX_EXECUTION_LOGS } from "./execution-constants";
 

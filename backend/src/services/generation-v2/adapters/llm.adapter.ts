@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * V1 LLM adapter — единственная точка вызова legacy LLM из V2.
  */

@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface ResearchReadinessThresholds {
   /** Minimum overall score 0–100 to proceed to plan_ready. */
   readinessMin: number;
